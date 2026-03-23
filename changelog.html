@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Changelog — ZenFlow | What's New</title>
+<meta name="description" content="ZenFlow version history. Every update documented transparently. ZenFlow v4 by Ishmayi.">
+<meta name="author" content="Ishmayi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   ZENFLOW — changelog.html
+   © 2024–2026 Ishmayi. All rights reserved.
+═══════════════════════════════════════════════════════ */
+
+body {
+  padding-top:64px;
+  overflow-x:hidden;
+}
+
+/* ─────────────────────────────────────────────────────
+   HERO SECTION
+   padding 80px 40px 48px, bg bg0, position relative
+───────────────────────────────────────────────────── */
+.cl-hero {
+  padding:80px 40px 48px;
+  background:var(--bg0);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Single ambient orb — right side, purple, opacity .12 */
+.cl-hero-orb {
+  position:absolute;
+  width:500px;
+  height:500px;
+  top:-200px;
+  right:-100px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.12;
+  background:var(--ac);
+  pointer-events:none;
+  animation:orbDrift 22s ease-in-out infinite;
+}
+
+/* Hero content sits above the orb */
+.cl-hero-content {
+  position:relative;
+  z-index:1;
+  animation:fadeUp .6s var(--ease) both;
+}
+
+/* "CHANGELOG" label — uses shared .slabel style, displayed as block */
+.cl-hero-label {
+  display:block;
+  margin-bottom:14px;
+}
+
+/* "What's New" — Syne, clamp(32px,6vw,48px), weight 800 */
+.cl-hero-title {
+  font-family:var(--fd);
+  font-size:clamp(32px,6vw,48px);
+  font-weight:800;
+  color:var(--t1);
+  letter-spacing:-.02em;
+  margin-bottom:10px;
+  line-height:1;
+}
+
+/* Subtitle — 15px, var(--t3) */
+.cl-hero-sub {
+  font-size:15px;
+  color:var(--t3);
+  line-height:1.5;
+}
+
+/* ─────────────────────────────────────────────────────
+   TIMELINE CONTAINER
+   max-width:680px, centred, position relative
+   Vertical line: position absolute, left:20px,
+   top 0 → bottom 0, width 1px, bg var(--b1)
+───────────────────────────────────────────────────── */
+.timeline {
+  max-width:680px;
+  margin:0 auto;
+  padding:40px 40px 80px;
+  position:relative;
+}
+
+/* The vertical connecting line */
+.timeline::before {
+  content:'';
+  position:absolute;
+  left:20px;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--b1);
+}
+
+/* ─────────────────────────────────────────────────────
+   TIMELINE ENTRY
+   position relative (for dot positioning)
+   padding-left:52px (clears the dot + line)
+   margin-bottom:44px
+   slideIn animation with staggered delays
+───────────────────────────────────────────────────── */
+.cl-entry {
+  position:relative;
+  padding-left:52px;
+  margin-bottom:44px;
+  animation:slideIn .3s var(--ease) both;
+}
+
+/* Staggered animation delays per entry — 5 entries */
+.cl-entry:nth-child(1) { animation-delay:0s   }
+.cl-entry:nth-child(2) { animation-delay:.05s }
+.cl-entry:nth-child(3) { animation-delay:.1s  }
+.cl-entry:nth-child(4) { animation-delay:.15s }
+.cl-entry:nth-child(5) { animation-delay:.2s  }
+
+/* ─────────────────────────────────────────────────────
+   TIMELINE DOTS
+   Base: position absolute, border-radius 50%
+───────────────────────────────────────────────────── */
+.cl-dot {
+  position:absolute;
+  border-radius:50%;
+}
+
+/* Latest dot — 22px, var(--ac) fill, pulsing ring
+   left:10px so it centres on the 20px line (10 + 11 = 21)
+   top:4px to align with version badge baseline */
+.cl-dot-latest {
+  width:22px;
+  height:22px;
+  left:10px;
+  top:4px;
+  background:var(--ac);
+  box-shadow:0 0 0 4px var(--acd);
+  animation:pulse 2s infinite;
+}
+
+/* Older dots — 14px, bg3 fill, b2 border
+   left:14px so they centre on the 20px line (14 + 7 = 21)
+   top:8px to align with version badge baseline */
+.cl-dot-old {
+  width:14px;
+  height:14px;
+  left:14px;
+  top:8px;
+  background:var(--bg3);
+  border:1px solid var(--b2);
+}
+
+/* ─────────────────────────────────────────────────────
+   VERSION BADGE
+   Latest: bg var(--ac), #fff text, Syne 12px 700,
+           padding 3px 11px, border-radius 99px,
+           box-shadow acg
+   Older (.old): transparent bg, var(--t3) text,
+                 border var(--b2), no shadow
+───────────────────────────────────────────────────── */
+.cl-version {
+  display:inline-flex;
+  align-items:center;
+  background:var(--ac);
+  color:#fff;
+  font-family:var(--fd);
+  font-size:12px;
+  font-weight:700;
+  padding:3px 11px;
+  border-radius:99px;
+  box-shadow:0 2px 8px var(--acg);
+  margin-bottom:6px;
+  letter-spacing:.01em;
+}
+
+.cl-version.old {
+  background:transparent;
+  color:var(--t3);
+  border:1px solid var(--b2);
+  box-shadow:none;
+}
+
+/* Release date — 12px, var(--t4) */
+.cl-date {
+  font-size:12px;
+  color:var(--t4);
+  margin-bottom:10px;
+  line-height:1.4;
+}
+
+/* ─────────────────────────────────────────────────────
+   CHANGE LIST
+   Each item: flex row, gap 9px
+   padding 6px 0, font-size 13px, var(--t3)
+   border-bottom var(--b1) except last child
+───────────────────────────────────────────────────── */
+.cl-list {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.cl-item {
+  display:flex;
+  gap:9px;
+  padding:6px 0;
+  font-size:13px;
+  color:var(--t3);
+  line-height:1.5;
+  border-bottom:1px solid var(--b1);
+}
+
+.cl-item:last-child {
+  border-bottom:none;
+}
+
+/* Emoji column — fixed width, no shrink */
+.cl-emoji {
+  flex-shrink:0;
+  width:18px;
+  /* Emoji prefix types:
+     ✨ New feature
+     🎨 Design / visual
+     🐛 Bug fix
+     🚀 Major release
+     🔧 Technical
+     🎉 Milestone
+  */
+}
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE — max-width: 768px
+───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  body { padding-top:56px }
+
+  /* Hero padding tightened on mobile */
+  .cl-hero { padding:60px 20px 32px }
+
+  /* Timeline: less padding, move the line left */
+  .timeline {
+    padding:30px 20px 60px 20px;
+  }
+
+  /* Vertical line shifts left on mobile */
+  .timeline::before { left:10px }
+
+  /* Entries indent less */
+  .cl-entry { padding-left:34px }
+
+  /* Dots shift to stay on the new line position */
+  .cl-dot-latest {
+    left:0px;
+    /* centre: 0 + 11 = 11, line is at 10 — close enough */
+  }
+  .cl-dot-old {
+    left:4px;
+    /* centre: 4 + 7 = 11 */
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SITE NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<nav class="snav">
+  <a href="landing.html" class="snav-logo">
+    <div class="snav-mark">Z</div>
+    <div>
+      <div class="snav-name">ZenFlow</div>
+      <div class="snav-by">by Ishmayi</div>
+    </div>
+  </a>
+
+  <div class="snav-links">
+    <a href="landing.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="changelog.html" class="snav-active">Changelog</a>
+    <a href="app.html">App</a>
+  </div>
+
+  <div class="snav-right">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+
+  <div class="snav-burger" onclick="toggleMobileNav()" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- Mobile dropdown -->
+<div class="snav-mobile" id="snav-mobile">
+  <a href="landing.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="changelog.html" class="snav-active">Changelog</a>
+  <a href="app.html">App</a>
+  <div class="snav-mobile-actions">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════ -->
+<section class="cl-hero">
+
+  <!-- Single ambient orb — top-right, purple -->
+  <div class="cl-hero-orb"></div>
+
+  <div class="cl-hero-content">
+    <!-- "CHANGELOG" in .slabel uppercase style -->
+    <span class="slabel cl-hero-label">CHANGELOG</span>
+
+    <!-- Page title -->
+    <div class="cl-hero-title">What's New</div>
+
+    <!-- Subtitle — exact copy from spec -->
+    <div class="cl-hero-sub">
+      Every update, documented transparently. ZenFlow v4 — by Ishmayi.
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     TIMELINE
+     5 entries: v4.0 (latest, pulsing) → v3.0 → v2.1 → v2.0 → v1.0
+     Vertical line drawn by .timeline::before at left:20px
+═══════════════════════════════════════════════════════ -->
+<div class="timeline">
+
+
+  <!-- ───────────────────────────────────────────────────
+       ENTRY 1 — v4.0 (LATEST)
+       Pulsing dot: cl-dot-latest, animation:pulse 2s infinite
+       Badge: .cl-version (filled purple, white text, glow)
+       Date: "Today — latest release"
+       13 change items
+  ─────────────────────────────────────────────────── -->
+  <div class="cl-entry">
+
+    <!-- Pulsing dot — 22px, var(--ac), box-shadow acd ring -->
+    <div class="cl-dot cl-dot-latest"></div>
+
+    <!-- Version badge — filled style (latest) -->
+    <span class="cl-version">v4.0</span>
+
+    <!-- Date -->
+    <div class="cl-date">Today — latest release</div>
+
+    <!-- Change list -->
+    <ul class="cl-list">
+
+      <li class="cl-item">
+        <span class="cl-emoji">🚀</span>
+        ZenFlow v4 — complete rebuild from scratch
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        3 Home modes: Flow, Deep Work, Zen
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Focus Mode banner when timer is running
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        SoundCloud embed added to music player
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        12-week focus heatmap added to Stats view
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Sessions &amp; Tasks bar chart added
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Best streak tracking added
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Saved Playlists library (save + replay URLs)
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        9 color themes (added Sand, Ocean, Galaxy)
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        12 scenic backgrounds (added Sakura, Desert, Snow,
+        Aurora, Jungle, Lake, Lo-Fi Room)
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎨</span>
+        Topbar redesign with tooltip buttons
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎨</span>
+        Sidebar compact redesign
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🐛</span>
+        Fixed soundscapes not pausing on tab switch
+      </li>
+
+    </ul>
+  </div><!-- /cl-entry v4.0 -->
+
+
+  <!-- ───────────────────────────────────────────────────
+       ENTRY 2 — v3.0
+       Old dot: 14px, bg3, b2 border, no pulse
+       Badge: .cl-version.old (ghost outline)
+       Date: "3 weeks ago"
+       6 change items
+  ─────────────────────────────────────────────────── -->
+  <div class="cl-entry">
+
+    <!-- Old dot — 14px, no pulse -->
+    <div class="cl-dot cl-dot-old"></div>
+
+    <!-- Version badge — ghost/outline style -->
+    <span class="cl-version old">v3.0</span>
+
+    <!-- Date -->
+    <div class="cl-date">3 weeks ago</div>
+
+    <!-- Change list -->
+    <ul class="cl-list">
+
+      <li class="cl-item">
+        <span class="cl-emoji">🚀</span>
+        Stats view rebuilt with Chart.js
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Daily goal progress bar
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Streak counter with best streak
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Focus score calculation
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Period filter: Today / 1 Week / 4 Weeks
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎨</span>
+        Stat cards redesign with colored gradients
+      </li>
+
+    </ul>
+  </div><!-- /cl-entry v3.0 -->
+
+
+  <!-- ───────────────────────────────────────────────────
+       ENTRY 3 — v2.1
+       Old dot, ghost badge
+       Date: "5 weeks ago"
+       6 change items
+  ─────────────────────────────────────────────────── -->
+  <div class="cl-entry">
+
+    <div class="cl-dot cl-dot-old"></div>
+
+    <span class="cl-version old">v2.1</span>
+
+    <div class="cl-date">5 weeks ago</div>
+
+    <ul class="cl-list">
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Box breathing guide added
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Spotify embed in music panel
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Extras view added
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎨</span>
+        Home clock — 3 mode pills (Flow/Deep/Zen)
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🐛</span>
+        Timer auto-start toggle fix
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🐛</span>
+        Stats not persisting on refresh
+      </li>
+
+    </ul>
+  </div><!-- /cl-entry v2.1 -->
+
+
+  <!-- ───────────────────────────────────────────────────
+       ENTRY 4 — v2.0
+       Old dot, ghost badge
+       Date: "7 weeks ago"
+       6 change items
+  ─────────────────────────────────────────────────── -->
+  <div class="cl-entry">
+
+    <div class="cl-dot cl-dot-old"></div>
+
+    <span class="cl-version old">v2.0</span>
+
+    <div class="cl-date">7 weeks ago</div>
+
+    <ul class="cl-list">
+
+      <li class="cl-item">
+        <span class="cl-emoji">🚀</span>
+        Full app rewrite as ZenFlow dashboard
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Layered soundscape mixing
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Themes view with custom image upload
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Bottom panel system (music, tasks, notes)
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Music Library with curated playlists
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎨</span>
+        Syne + Plus Jakarta Sans typography
+      </li>
+
+    </ul>
+  </div><!-- /cl-entry v2.0 -->
+
+
+  <!-- ───────────────────────────────────────────────────
+       ENTRY 5 — v1.0
+       Old dot, ghost badge
+       Date: "2 months ago — initial launch"
+       5 change items
+  ─────────────────────────────────────────────────── -->
+  <div class="cl-entry">
+
+    <div class="cl-dot cl-dot-old"></div>
+
+    <span class="cl-version old">v1.0</span>
+
+    <div class="cl-date">2 months ago — initial launch</div>
+
+    <ul class="cl-list">
+
+      <li class="cl-item">
+        <span class="cl-emoji">🎉</span>
+        Initial launch
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Pomodoro timer with SVG ring
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Basic tasks, 3 sounds, daily stats
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">✨</span>
+        Dark theme, localStorage save
+      </li>
+
+      <li class="cl-item">
+        <span class="cl-emoji">🔧</span>
+        Built by Ishmayi
+      </li>
+
+    </ul>
+  </div><!-- /cl-entry v1.0 -->
+
+
+</div><!-- /timeline -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SITE FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="sfooter">
+  <div class="sf-top">
+
+    <!-- Brand column -->
+    <div class="sf-brand">
+      <div class="sf-logo-row">
+        <div class="snav-mark">Z</div>
+        <div>
+          <div class="snav-name">ZenFlow</div>
+          <div class="snav-by">by Ishmayi</div>
+        </div>
+      </div>
+      <div class="sf-tag">
+        Free aesthetic productivity dashboard.<br>
+        Made with ❤️ by Ishmayi.
+      </div>
+      <div class="sf-social">
+        <a href="app.html"       class="sf-soc-btn" title="Open App">🚀</a>
+        <a href="features.html"  class="sf-soc-btn" title="Features">✨</a>
+        <a href="changelog.html" class="sf-soc-btn" title="Changelog">📋</a>
+      </div>
+    </div>
+
+    <!-- Link columns -->
+    <div class="sf-links">
+
+      <!-- Product column -->
+      <div class="sf-col">
+        <div class="sf-col-title">Product</div>
+        <a href="app.html">App</a>
+        <a href="features.html">Features</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="features.html#sec-themes">Themes</a>
+      </div>
+
+      <!-- Support column -->
+      <div class="sf-col">
+        <div class="sf-col-title">Support</div>
+        <a href="features.html#faq">FAQ</a>
+        <a href="app.html">Keyboard Shortcuts</a>
+        <a href="login.html">Login</a>
+        <a href="404.html">404</a>
+      </div>
+
+    </div>
+  </div><!-- /sf-top -->
+
+  <div class="sf-bottom">
+    <span>© 2024–2026 Ishmayi. All rights reserved.</span>
+    <span>ZenFlow is free forever · No ads · No tracking</span>
+  </div>
+</footer>
+
+
+<!-- Toast root -->
+<div id="toast-r"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+
+/* ─── MOBILE NAV TOGGLE ─── */
+function toggleMobileNav() {
+  document.getElementById('snav-mobile').classList.toggle('open');
+}
+
+/* Close mobile nav on outside click */
+document.addEventListener('click', function(e) {
+  var nav    = document.getElementById('snav-mobile');
+  var burger = document.querySelector('.snav-burger');
+  if (
+    nav &&
+    nav.classList.contains('open') &&
+    !nav.contains(e.target) &&
+    !burger.contains(e.target)
+  ) {
+    nav.classList.remove('open');
+  }
+});
+
+/* ─── TOAST (available globally if needed) ─── */
+function toast(msg, type) {
+  var r = document.getElementById('toast-r');
+  if (!r) return;
+  var t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  r.appendChild(t);
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      t.classList.add('show');
+    });
+  });
+  setTimeout(function() {
+    t.classList.remove('show');
+    setTimeout(function() { t.remove(); }, 300);
+  }, 3000);
+}
+
+
+/* ─── NAV SCROLL CLASS ─── */
+(function(){
+  var nav = document.querySelector('.snav');
+  if(!nav) return;
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+</script>
+
+</body>
+</html>

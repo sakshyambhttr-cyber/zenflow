@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Log In — ZenFlow</title>
+<meta name="description" content="Log in or sign up for ZenFlow to sync your data across devices. No account needed to use the app — this is for sync only.">
+<meta name="author" content="Ishmayi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   ZENFLOW — login.html
+   © 2024–2026 Ishmayi. All rights reserved.
+   No nav. No footer. Full viewport.
+═══════════════════════════════════════════════════════ */
+
+/* Full viewport, no scroll on body by default */
+html { height:100% }
+body {
+  overflow:hidden;
+  height:100vh;
+}
+
+/* ─────────────────────────────────────────────────────
+   FREE REMINDER BANNER
+   bg acd, border-bottom rgba(124,92,252,.25)
+   padding 10px 20px, text-align center
+   font-size 13px, color ac2, position relative
+───────────────────────────────────────────────────── */
+#free-banner {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:400;
+  background:var(--acd);
+  border-bottom:1px solid rgba(124,92,252,.25);
+  padding:10px 20px;
+  text-align:center;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ac2);
+  line-height:1.5;
+  /* height approx 41px at font-size 13px with 10px padding top+bottom */
+}
+
+/* Dismiss button — absolute right, vertically centred */
+#free-banner-x {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:rgba(255,255,255,.09);
+  color:var(--t3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  cursor:pointer;
+  border:none;
+  font-family:var(--fu);
+  transition:background .12s;
+  line-height:1;
+}
+#free-banner-x:hover { background:rgba(255,255,255,.18) }
+
+/* ─────────────────────────────────────────────────────
+   SPLIT LAYOUT
+   display:flex, height:100vh
+   padding-top:41px (banner offset — JS removes when banner dismissed)
+───────────────────────────────────────────────────── */
+.auth-layout {
+  display:flex;
+  height:100vh;
+  padding-top:41px;
+  /* padding-top is set to match banner height so content
+     starts below the banner. JS sets it to 0 on dismiss. */
+}
+
+/* ─────────────────────────────────────────────────────
+   LEFT PANEL
+   flex:1, hidden below 768px
+   bg bg0, position relative, overflow hidden
+   display flex, align+justify center
+───────────────────────────────────────────────────── */
+.auth-left {
+  flex:1;
+  background:var(--bg0);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Left panel orbs — same 3-orb pattern as app */
+.auth-left-o1 {
+  position:absolute;
+  width:600px;
+  height:600px;
+  top:-200px;
+  left:-150px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.38;
+  background:#5a3ecc;
+  animation:orbDrift 22s ease-in-out infinite;
+  pointer-events:none;
+}
+.auth-left-o2 {
+  position:absolute;
+  width:400px;
+  height:400px;
+  bottom:-100px;
+  right:-80px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.38;
+  background:#3d2a8a;
+  animation:orbDrift 22s ease-in-out infinite;
+  animation-delay:-11s;
+  pointer-events:none;
+}
+.auth-left-o3 {
+  position:absolute;
+  width:240px;
+  height:240px;
+  top:50%;
+  left:50%;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.38;
+  background:rgba(124,92,252,.4);
+  animation:orbDrift 22s ease-in-out infinite;
+  animation-delay:-5s;
+  pointer-events:none;
+}
+
+/* Centered content inside left panel */
+.auth-left-content {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:fadeUp .7s var(--ease) both;
+}
+
+/* Logo mark — 38px, border-radius 11px */
+.auth-left-mark {
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#5a3ecc,var(--ac));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--fd);
+  font-size:17px;
+  font-weight:800;
+  color:#fff;
+  box-shadow:0 4px 18px var(--acg);
+  margin-bottom:10px;
+  flex-shrink:0;
+}
+
+/* App name on left */
+.auth-left-name {
+  font-family:var(--fd);
+  font-size:26px;
+  font-weight:800;
+  color:var(--t1);
+  line-height:1;
+}
+
+/* "by Ishmayi" subtext */
+.auth-left-by {
+  font-size:10px;
+  color:var(--t4);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+
+/* Thin horizontal rule */
+.auth-left-hr {
+  width:40px;
+  height:1px;
+  background:var(--b2);
+  margin:24px auto;
+  border:none;
+}
+
+/* Quote — Syne 30px italic weight 700 */
+.auth-left-quote {
+  font-family:var(--fd);
+  font-size:30px;
+  font-style:italic;
+  font-weight:700;
+  color:var(--t2);
+  text-align:center;
+  line-height:1.2;
+  max-width:280px;
+}
+
+/* Quote attribution */
+.auth-left-attr {
+  font-size:12px;
+  color:var(--t4);
+  margin-top:10px;
+}
+
+/* ─────────────────────────────────────────────────────
+   RIGHT PANEL
+   width:460px, flex-shrink:0
+   bg bg2, border-left 1px solid b1
+   display flex, align+justify center
+   padding 40px 36px, overflow-y auto
+───────────────────────────────────────────────────── */
+.auth-right {
+  width:460px;
+  flex-shrink:0;
+  background:var(--bg2);
+  border-left:1px solid var(--b1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 36px;
+  overflow-y:auto;
+}
+
+/* Auth card — max-width 360px */
+.auth-card {
+  width:100%;
+  max-width:360px;
+}
+
+/* ─────────────────────────────────────────────────────
+   CARD — LOGO ROW
+───────────────────────────────────────────────────── */
+.auth-logo {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:4px;
+}
+
+/* Small mark inside card */
+.auth-logo-mark {
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:linear-gradient(135deg,#5a3ecc,var(--ac));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--fd);
+  font-size:12px;
+  font-weight:800;
+  color:#fff;
+  box-shadow:0 2px 8px var(--acg);
+  flex-shrink:0;
+}
+
+.auth-logo-name {
+  font-family:var(--fd);
+  font-size:17px;
+  font-weight:800;
+  color:var(--t1);
+  line-height:1;
+}
+
+/* Tagline below logo */
+.auth-tagline {
+  font-size:12px;
+  color:var(--t4);
+  margin-bottom:24px;
+}
+
+/* ─────────────────────────────────────────────────────
+   TAB ROW — Log In | Sign Up
+   Same pill style as app's .mpill / .mpill.active
+───────────────────────────────────────────────────── */
+.auth-tabs {
+  display:flex;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--b1);
+  border-radius:99px;
+  padding:3px;
+  margin-bottom:22px;
+}
+
+.auth-tab {
+  flex:1;
+  padding:7px 0;
+  border-radius:99px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--t4);
+  background:transparent;
+  transition:all .18s var(--ease);
+  text-align:center;
+  cursor:pointer;
+  border:none;
+  font-family:var(--fu);
+}
+
+.auth-tab.active {
+  background:var(--ac);
+  color:#fff;
+  box-shadow:0 1px 8px var(--acg);
+}
+
+/* ─────────────────────────────────────────────────────
+   FORM STRUCTURE
+───────────────────────────────────────────────────── */
+.form-group {
+  margin-bottom:14px;
+}
+
+/* Label row — flex, space-between for label + "Forgot?" */
+.form-label-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:6px;
+}
+
+/* .slabel-style label */
+.form-label {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--t4);
+}
+
+/* "Forgot?" link */
+.forgot-link {
+  font-size:11px;
+  color:var(--ac2);
+  cursor:pointer;
+  transition:opacity .12s;
+  user-select:none;
+}
+.forgot-link:hover { opacity:.75 }
+
+/* Reset message shown below password when Forgot clicked */
+.forgot-msg {
+  font-size:11px;
+  color:var(--t3);
+  margin-top:5px;
+  line-height:1.5;
+  animation:fadeIn .2s var(--ease) both;
+}
+
+/* Field error messages */
+.err-msg {
+  font-size:11px;
+  color:var(--red);
+  margin-top:4px;
+  display:none;
+  animation:fadeIn .15s var(--ease) both;
+}
+.err-msg.show { display:block }
+
+/* ─────────────────────────────────────────────────────
+   PASSWORD FIELD WITH EYE TOGGLE
+───────────────────────────────────────────────────── */
+.pwd-wrap {
+  position:relative;
+}
+
+/* Extra right padding for the eye button */
+.pwd-wrap .inp {
+  padding-right:40px;
+}
+
+/* Eye toggle button — absolutely positioned inside wrapper */
+.pwd-eye {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--t4);
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  padding:2px;
+  transition:color .12s;
+  line-height:1;
+}
+.pwd-eye:hover { color:var(--t2) }
+
+/* ─────────────────────────────────────────────────────
+   PASSWORD STRENGTH METER
+   4 segments, 3px tall
+   Weak=red(1) Fair=amber(2) Good=cyan(3) Strong=green(4)
+───────────────────────────────────────────────────── */
+.str-bar {
+  display:flex;
+  gap:3px;
+  margin-top:5px;
+}
+
+.str-seg {
+  flex:1;
+  height:3px;
+  border-radius:99px;
+  background:var(--bg4);
+  transition:background .2s var(--ease);
+}
+
+/* Label to the right of the bar */
+.str-label {
+  font-size:11px;
+  display:block;
+  text-align:right;
+  margin-top:3px;
+  min-height:14px;
+  /* color set dynamically by JS */
+}
+
+/* ─────────────────────────────────────────────────────
+   OR DIVIDER
+───────────────────────────────────────────────────── */
+.or-divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:16px 0;
+}
+
+.or-line {
+  flex:1;
+  height:1px;
+  background:var(--b2);
+}
+
+.or-text {
+  font-size:11px;
+  color:var(--t4);
+  white-space:nowrap;
+}
+
+/* ─────────────────────────────────────────────────────
+   GOOGLE BUTTON
+   bg #fff, color #1f1f1f
+   width 100%, height 42px, border-radius 10px
+───────────────────────────────────────────────────── */
+.google-btn {
+  width:100%;
+  height:42px;
+  border-radius:10px;
+  background:#fff;
+  color:#1f1f1f;
+  font-size:13.5px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:none;
+  cursor:pointer;
+  transition:all .12s var(--ease);
+  font-family:var(--fu);
+}
+.google-btn:hover {
+  filter:brightness(.96);
+  transform:translateY(-1px);
+}
+
+/* ─────────────────────────────────────────────────────
+   FINE PRINT & SWITCH LINK
+───────────────────────────────────────────────────── */
+.auth-fine {
+  font-size:11px;
+  color:var(--t4);
+  text-align:center;
+  margin-top:14px;
+  line-height:1.5;
+}
+
+.auth-switch {
+  font-size:13px;
+  color:var(--t3);
+  text-align:center;
+  margin-top:16px;
+}
+
+.auth-switch-link {
+  color:var(--ac2);
+  cursor:pointer;
+  user-select:none;
+}
+.auth-switch-link:hover { text-decoration:underline }
+
+/* ─────────────────────────────────────────────────────
+   SUBMIT BUTTON
+   width 100%, height 44px
+   btn-a style: bg ac, color #fff, box-shadow acg
+───────────────────────────────────────────────────── */
+.auth-submit {
+  width:100%;
+  height:44px;
+  margin-top:18px;
+  font-size:14px;
+  font-weight:600;
+  border-radius:99px;
+  background:var(--ac);
+  color:#fff;
+  box-shadow:0 2px 12px var(--acg);
+  cursor:pointer;
+  border:none;
+  font-family:var(--fu);
+  transition:all .12s var(--ease);
+  letter-spacing:.01em;
+}
+.auth-submit:hover {
+  filter:brightness(1.1);
+  transform:translateY(-1px);
+}
+.auth-submit:disabled {
+  opacity:.6;
+  cursor:default;
+  transform:none;
+  filter:none;
+}
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE — max-width 768px
+   Left panel hidden, right panel full width
+───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { overflow-y:auto }
+  .auth-layout {
+    flex-direction:column;
+    height:auto;
+    min-height:100vh;
+  }
+  .auth-left { display:none }
+  .auth-right {
+    width:100%;
+    border-left:none;
+    border-top:1px solid var(--b1);
+    padding:28px 20px;
+    min-height:calc(100vh - 41px);
+    align-items:flex-start;
+    padding-top:40px;
+  }
+  .auth-card { max-width:100% }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     FREE REMINDER BANNER
+     Dismissable. Shows why login is optional.
+═══════════════════════════════════════════════════════ -->
+<div id="free-banner">
+  💜 ZenFlow is 100% free — no account needed to use the app.
+  Log in only to sync your data across devices.
+  <button id="free-banner-x" onclick="dismissBanner()" aria-label="Dismiss">✕</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SPLIT LAYOUT — left panel + right panel
+═══════════════════════════════════════════════════════ -->
+<div class="auth-layout" id="auth-layout">
+
+  <!-- ───────────────────────────────────────────────────
+       LEFT PANEL
+       Hidden below 768px.
+       3 animated orbs + centered logo + quote.
+  ─────────────────────────────────────────────────── -->
+  <div class="auth-left">
+
+    <!-- Orb 1 — large, top-left, purple -->
+    <div class="auth-left-o1"></div>
+    <!-- Orb 2 — medium, bottom-right, dark purple -->
+    <div class="auth-left-o2"></div>
+    <!-- Orb 3 — small, centre, semi-transparent purple -->
+    <div class="auth-left-o3"></div>
+
+    <!-- Centered content -->
+    <div class="auth-left-content">
+
+      <!-- Logo mark -->
+      <div class="auth-left-mark">Z</div>
+
+      <!-- App name -->
+      <div class="auth-left-name">ZenFlow</div>
+
+      <!-- "by Ishmayi" -->
+      <div class="auth-left-by">by Ishmayi</div>
+
+      <!-- Thin rule -->
+      <hr class="auth-left-hr">
+
+      <!-- Quote — Syne 30px italic -->
+      <div class="auth-left-quote">
+        Focus is not a skill.<br>
+        It's a decision.
+      </div>
+
+      <!-- Attribution -->
+      <div class="auth-left-attr">— ZenFlow</div>
+
+    </div><!-- /auth-left-content -->
+  </div><!-- /auth-left -->
+
+
+  <!-- ───────────────────────────────────────────────────
+       RIGHT PANEL
+       Width 460px. Contains the full auth card.
+  ─────────────────────────────────────────────────── -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- ─── LOGO ROW ─── -->
+      <div class="auth-logo">
+        <div class="auth-logo-mark">Z</div>
+        <div class="auth-logo-name">ZenFlow</div>
+      </div>
+      <!-- Tagline -->
+      <div class="auth-tagline">Sync across devices</div>
+
+      <!-- ─── TAB ROW ─── -->
+      <!-- Two tabs: Log In (default active) | Sign Up -->
+      <div class="auth-tabs">
+        <button
+          class="auth-tab active"
+          id="tab-login"
+          onclick="switchTab('login')"
+          type="button"
+        >Log In</button>
+        <button
+          class="auth-tab"
+          id="tab-signup"
+          onclick="switchTab('signup')"
+          type="button"
+        >Sign Up</button>
+      </div>
+
+
+      <!-- ═══════════════════════════════════════════════
+           LOGIN FORM  (#f-login)
+           Shown by default.
+      ═══════════════════════════════════════════════ -->
+      <div id="f-login">
+
+        <!-- Email field -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div class="form-label">Email</div>
+          </div>
+          <input
+            class="inp"
+            id="l-email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            oninput="hideErr('l-email-err')"
+          >
+          <div class="err-msg" id="l-email-err">Email is required</div>
+        </div>
+
+        <!-- Password field with Forgot link + eye toggle -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div class="form-label">Password</div>
+            <span class="forgot-link" onclick="toggleForgot()">Forgot?</span>
+          </div>
+          <div class="pwd-wrap">
+            <input
+              class="inp"
+              id="l-pwd"
+              type="password"
+              placeholder="Your password"
+              autocomplete="current-password"
+              oninput="hideErr('l-pwd-err')"
+            >
+            <!-- Eye toggle — show/hide password -->
+            <button
+              class="pwd-eye"
+              id="l-pwd-eye"
+              onclick="togglePwd('l-pwd','l-pwd-eye')"
+              type="button"
+              aria-label="Toggle password visibility"
+            >👁</button>
+          </div>
+          <div class="err-msg" id="l-pwd-err">Password is required</div>
+          <!-- Forgot message — hidden until Forgot clicked -->
+          <div
+            class="forgot-msg"
+            id="forgot-msg"
+            style="display:none"
+          >📧 If this email has an account, a reset link will be sent.</div>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          class="auth-submit"
+          id="login-btn"
+          onclick="validateLogin()"
+          type="button"
+        >Continue →</button>
+
+        <!-- OR divider -->
+        <div class="or-divider">
+          <div class="or-line"></div>
+          <div class="or-text">or</div>
+          <div class="or-line"></div>
+        </div>
+
+        <!-- Google button with exact 4-colour G SVG -->
+        <button class="google-btn" onclick="googleClick()" type="button">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 48 48"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              fill="#4285F4"
+              d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"
+            />
+            <path
+              fill="#EA4335"
+              d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+
+        <!-- Fine print -->
+        <div class="auth-fine">By continuing you agree to our Terms &amp; Privacy</div>
+
+        <!-- Switch to Sign Up -->
+        <div class="auth-switch">
+          New to ZenFlow?
+          <span class="auth-switch-link" onclick="switchTab('signup')">Sign up free →</span>
+        </div>
+
+      </div><!-- /f-login -->
+
+
+      <!-- ═══════════════════════════════════════════════
+           SIGNUP FORM  (#f-signup)
+           Hidden by default. Shown when Sign Up tab active.
+      ═══════════════════════════════════════════════ -->
+      <div id="f-signup" style="display:none">
+
+        <!-- Full Name field -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div class="form-label">Full Name</div>
+          </div>
+          <input
+            class="inp"
+            id="s-name"
+            type="text"
+            placeholder="Your name"
+            autocomplete="name"
+            style="margin-top:6px"
+            oninput="hideErr('s-name-err')"
+          >
+          <div class="err-msg" id="s-name-err">Name is required</div>
+        </div>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div class="form-label">Email</div>
+          </div>
+          <input
+            class="inp"
+            id="s-email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            style="margin-top:6px"
+            oninput="hideErr('s-email-err')"
+          >
+          <div class="err-msg" id="s-email-err">Valid email is required</div>
+        </div>
+
+        <!-- Password field with show/hide + strength meter -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div class="form-label">Password</div>
+          </div>
+          <div class="pwd-wrap" style="margin-top:6px">
+            <input
+              class="inp"
+              id="s-pwd"
+              type="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              oninput="updateStrength(this.value); hideErr('s-pwd-err')"
+            >
+            <!-- Eye toggle -->
+            <button
+              class="pwd-eye"
+              id="s-pwd-eye"
+              onclick="togglePwd('s-pwd','s-pwd-eye')"
+              type="button"
+              aria-label="Toggle password visibility"
+            >👁</button>
+          </div>
+          <div class="err-msg" id="s-pwd-err">Password is required</div>
+
+          <!-- ── PASSWORD STRENGTH METER ──
+               4 segments. JS lights them up based on:
+               Weak  (< 6 chars, no num/sym)         → 1 red
+               Fair  (has num OR sym)                 → 2 amber
+               Good  (≥ 8 chars + has num)            → 3 cyan
+               Strong(≥ 10 chars + has num + has sym) → 4 green
+          -->
+          <div class="str-bar" id="str-bar" aria-hidden="true">
+            <div class="str-seg" id="str-s1"></div>
+            <div class="str-seg" id="str-s2"></div>
+            <div class="str-seg" id="str-s3"></div>
+            <div class="str-seg" id="str-s4"></div>
+          </div>
+          <!-- Strength label — right-aligned, coloured dynamically -->
+          <span
+            class="str-label"
+            id="str-label"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          class="auth-submit"
+          id="signup-btn"
+          onclick="validateSignup()"
+          type="button"
+        >Create Account →</button>
+
+        <!-- OR divider -->
+        <div class="or-divider">
+          <div class="or-line"></div>
+          <div class="or-text">or</div>
+          <div class="or-line"></div>
+        </div>
+
+        <!-- Google button — same SVG as login form -->
+        <button class="google-btn" onclick="googleClick()" type="button">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 48 48"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              fill="#4285F4"
+              d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"
+            />
+            <path
+              fill="#EA4335"
+              d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+
+        <!-- Fine print -->
+        <div class="auth-fine">By continuing you agree to our Terms &amp; Privacy</div>
+
+        <!-- Switch back to Log In -->
+        <div class="auth-switch">
+          Already have an account?
+          <span class="auth-switch-link" onclick="switchTab('login')">Log in →</span>
+        </div>
+
+      </div><!-- /f-signup -->
+
+    </div><!-- /auth-card -->
+  </div><!-- /auth-right -->
+
+</div><!-- /auth-layout -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST ROOT
+     Identical to app's toast system — bottom-centered.
+═══════════════════════════════════════════════════════ -->
+<div id="toast-r"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+
+/* ─────────────────────────────────────────────────────
+   TOAST
+   Identical implementation to app's toast().
+───────────────────────────────────────────────────── */
+function toast(msg, type) {
+  var r = document.getElementById('toast-r');
+  if (!r) return;
+  var t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  r.appendChild(t);
+  /* Double rAF to ensure transition fires after paint */
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      t.classList.add('show');
+    });
+  });
+  setTimeout(function() {
+    t.classList.remove('show');
+    setTimeout(function() { t.remove(); }, 300);
+  }, 3000);
+}
+
+/* ─────────────────────────────────────────────────────
+   BANNER DISMISS
+   Removes the fixed banner and zeroes the layout
+   padding-top so content fills the full viewport again.
+───────────────────────────────────────────────────── */
+function dismissBanner() {
+  var banner = document.getElementById('free-banner');
+  var layout = document.getElementById('auth-layout');
+  if (banner) banner.remove();
+  if (layout) layout.style.paddingTop = '0';
+}
+
+/* ─────────────────────────────────────────────────────
+   TAB SWITCH — 'login' | 'signup'
+   Swaps active tab button and shows/hides the correct form.
+   Clears all errors on switch.
+───────────────────────────────────────────────────── */
+function switchTab(tab) {
+  var isLogin = (tab === 'login');
+
+  /* Toggle tab button active state */
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+
+  /* Show/hide forms */
+  document.getElementById('f-login').style.display  = isLogin ? 'block' : 'none';
+  document.getElementById('f-signup').style.display = isLogin ? 'none'  : 'block';
+
+  /* Clear all validation errors */
+  clearErrors();
+}
+
+/* ─────────────────────────────────────────────────────
+   FORGOT PASSWORD
+   Toggles the helper message below the password field.
+───────────────────────────────────────────────────── */
+function toggleForgot() {
+  var msg = document.getElementById('forgot-msg');
+  if (!msg) return;
+  if (msg.style.display === 'none' || msg.style.display === '') {
+    msg.style.display = 'block';
+  } else {
+    msg.style.display = 'none';
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   PASSWORD VISIBILITY TOGGLE
+   Switches input type between 'password' and 'text'.
+   Updates the eye button emoji accordingly.
+───────────────────────────────────────────────────── */
+function togglePwd(inputId, btnId) {
+  var inp = document.getElementById(inputId);
+  var btn = document.getElementById(btnId);
+  if (!inp || !btn) return;
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   PASSWORD STRENGTH METER
+   4 levels, each lights more segments + changes colour:
+     length < 6 → 1 segment red    → "Weak"
+     has num OR sym → 2 segs amber → "Fair"
+     length ≥ 8 + has num → 3 segs cyan → "Good"
+     length ≥ 10 + has num + has sym → 4 segs green → "Strong"
+───────────────────────────────────────────────────── */
+function updateStrength(val) {
+  var segs = [
+    document.getElementById('str-s1'),
+    document.getElementById('str-s2'),
+    document.getElementById('str-s3'),
+    document.getElementById('str-s4')
+  ];
+  var label = document.getElementById('str-label');
+
+  /* Reset all segments to unlit */
+  for (var i = 0; i < segs.length; i++) {
+    if (segs[i]) segs[i].style.background = 'var(--bg4)';
+  }
+
+  /* If field is empty, clear label and return */
+  if (!val || val.length === 0) {
+    if (label) { label.textContent = ''; label.style.color = 'var(--t5)'; }
+    return;
+  }
+
+  var hasNum = /\d/.test(val);
+  var hasSym = /[^a-zA-Z0-9]/.test(val);
+  var len    = val.length;
+
+  var level = 0;
+  var txt   = '';
+  var col   = '';
+
+  if (len >= 10 && hasNum && hasSym) {
+    /* Strong: ≥10 chars + number + symbol */
+    level = 4;
+    txt   = 'Strong';
+    col   = 'var(--green)';
+  } else if (len >= 8 && hasNum) {
+    /* Good: ≥8 chars + number */
+    level = 3;
+    txt   = 'Good';
+    col   = 'var(--cyan)';
+  } else if (hasNum || hasSym) {
+    /* Fair: has a number OR symbol (any length) */
+    level = 2;
+    txt   = 'Fair';
+    col   = 'var(--amber)';
+  } else {
+    /* Weak: pure letters, any length */
+    level = 1;
+    txt   = 'Weak';
+    col   = 'var(--red)';
+  }
+
+  /* Light up the appropriate number of segments */
+  for (var j = 0; j < level; j++) {
+    if (segs[j]) segs[j].style.background = col;
+  }
+
+  /* Update label */
+  if (label) {
+    label.textContent = txt;
+    label.style.color = col;
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   ERROR HELPERS
+───────────────────────────────────────────────────── */
+function showErr(id, customMsg) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (customMsg) el.textContent = customMsg;
+  el.classList.add('show');
+}
+
+function hideErr(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+
+function clearErrors() {
+  document.querySelectorAll('.err-msg').forEach(function(e) {
+    e.classList.remove('show');
+  });
+}
+
+/* ─────────────────────────────────────────────────────
+   VALIDATE LOGIN
+   Checks email and password are non-empty.
+   On success: button text → "Redirecting…", disabled,
+   then after 800ms → window.location.href = 'app.html'
+───────────────────────────────────────────────────── */
+function validateLogin() {
+  clearErrors();
+
+  var email = document.getElementById('l-email').value.trim();
+  var pwd   = document.getElementById('l-pwd').value;
+  var ok    = true;
+
+  if (!email) {
+    showErr('l-email-err', 'Email is required');
+    ok = false;
+  }
+  if (!pwd) {
+    showErr('l-pwd-err', 'Password is required');
+    ok = false;
+  }
+
+  if (!ok) return;
+
+  /* Simulate success — redirect to app */
+  var btn = document.getElementById('login-btn');
+  if (btn) {
+    btn.textContent = 'Redirecting…';
+    btn.disabled = true;
+  }
+  setTimeout(function() {
+    window.location.href = 'app.html';
+  }, 800);
+}
+
+/* ─────────────────────────────────────────────────────
+   VALIDATE SIGNUP
+   Checks name, email, and password are non-empty.
+   Email must contain '@'.
+   On success: toast "Account created! 🎉", then redirect.
+───────────────────────────────────────────────────── */
+function validateSignup() {
+  clearErrors();
+
+  var name  = document.getElementById('s-name').value.trim();
+  var email = document.getElementById('s-email').value.trim();
+  var pwd   = document.getElementById('s-pwd').value;
+  var ok    = true;
+
+  if (!name) {
+    showErr('s-name-err', 'Name is required');
+    ok = false;
+  }
+  if (!email || !email.includes('@')) {
+    showErr('s-email-err', 'Valid email is required');
+    ok = false;
+  }
+  if (!pwd) {
+    showErr('s-pwd-err', 'Password is required');
+    ok = false;
+  }
+
+  if (!ok) return;
+
+  /* Show success toast, then redirect */
+  toast('Account created! 🎉', 'p');
+
+  var btn = document.getElementById('signup-btn');
+  if (btn) {
+    btn.textContent = 'Redirecting…';
+    btn.disabled = true;
+  }
+  setTimeout(function() {
+    window.location.href = 'app.html';
+  }, 800);
+}
+
+/* ─────────────────────────────────────────────────────
+   GOOGLE LOGIN PLACEHOLDER
+   Matches the app's behaviour: toast about coming soon.
+───────────────────────────────────────────────────── */
+function googleClick() {
+  toast('Google sync coming soon! 🔐', 'p');
+}
+
+/* ─────────────────────────────────────────────────────
+   KEYBOARD — ENTER KEY
+   If login form is visible → validateLogin()
+   If signup form is visible → validateSignup()
+   Ignores if focus is on a button to prevent double-fire.
+───────────────────────────────────────────────────── */
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter') return;
+  /* Don't fire if user is pressing Enter on a button */
+  if (e.target && e.target.tagName === 'BUTTON') return;
+
+  var loginForm  = document.getElementById('f-login');
+  var signupForm = document.getElementById('f-signup');
+
+  var loginVisible  = loginForm  && loginForm.style.display  !== 'none';
+  var signupVisible = signupForm && signupForm.style.display !== 'none';
+
+  if (loginVisible)  { validateLogin();  return; }
+  if (signupVisible) { validateSignup(); return; }
+});
+
+
+/* ─── NAV SCROLL CLASS ─── */
+(function(){
+  var nav = document.querySelector('.snav');
+  if(!nav) return;
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ZenFlow — Free Aesthetic Productivity Dashboard</title>
+<meta name="description" content="Free aesthetic productivity dashboard. Pomodoro timer, 12 ambient sounds, task tracking, 9 themes, stats, and breathing guide. Made by Ishmayi. No account needed.">
+<meta name="author" content="Ishmayi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   ZENFLOW — landing.html  (v2 — scroll-animated)
+   © 2024–2026 Ishmayi. All rights reserved.
+═══════════════════════════════════════════════════════ */
+
+html { background:var(--bg0) }
+
+body {
+  padding-top:64px;
+  overflow-x:hidden;
+  background:var(--bg0);
+}
+
+/* ─────────────────────────────────────────────────────
+   SCROLL REVEAL SYSTEM
+   Elements start invisible + shifted down.
+   JS adds .visible when they enter the viewport.
+───────────────────────────────────────────────────── */
+.reveal {
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .65s var(--ease), transform .65s var(--ease);
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+/* Stagger delays for sibling groups */
+.reveal-d1 { transition-delay:.1s }
+.reveal-d2 { transition-delay:.2s }
+.reveal-d3 { transition-delay:.3s }
+.reveal-d4 { transition-delay:.4s }
+.reveal-d5 { transition-delay:.5s }
+
+/* ─────────────────────────────────────────────────────
+   HERO
+   Extra tall — content + browser frame side by side
+   at wide viewports, stacked at narrow
+───────────────────────────────────────────────────── */
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:var(--bg0);
+  /* Enough room: text block + frame below, with comfortable spacing */
+  padding:120px 40px 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ── Orbs — absolute inside hero so they scroll away ── */
+.hero-o1 {
+  position:absolute; width:860px; height:860px;
+  top:-300px; left:-220px; border-radius:50%;
+  filter:blur(120px); opacity:.35;
+  background:#5a3ecc;
+  animation:orbDrift 22s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-o2 {
+  position:absolute; width:640px; height:640px;
+  bottom:-200px; right:-160px; border-radius:50%;
+  filter:blur(120px); opacity:.30;
+  background:#3d2a8a;
+  animation:orbDrift 22s ease-in-out infinite;
+  animation-delay:-11s; pointer-events:none;
+}
+.hero-o3 {
+  position:absolute; width:380px; height:380px;
+  top:35%; left:38%; border-radius:50%;
+  filter:blur(100px); opacity:.22;
+  background:rgba(124,92,252,.6);
+  animation:orbDrift 22s ease-in-out infinite;
+  animation-delay:-6s; pointer-events:none;
+}
+
+/* ── Hero text block ── */
+.hero-content {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  max-width:820px;
+  animation:fadeUp .8s var(--ease) both;
+}
+
+.hero-pill {
+  display:inline-flex; align-items:center; gap:7px;
+  border:1px solid rgba(124,92,252,.4);
+  border-radius:99px;
+  background:var(--acd);
+  color:var(--ac2);
+  font-size:11.5px; font-weight:600;
+  padding:5px 18px;
+  margin-bottom:32px;
+  letter-spacing:.01em;
+}
+
+.hero-h1 {
+  font-family:var(--fd);
+  font-size:clamp(60px,8.5vw,108px);
+  font-weight:800;
+  color:var(--t1);
+  letter-spacing:-.045em;
+  line-height:.88;
+  margin:0 0 28px;
+}
+
+.hero-sub {
+  font-size:clamp(15px,1.7vw,19px);
+  color:var(--t3);
+  max-width:520px;
+  line-height:1.75;
+  margin:0 0 40px;
+}
+
+.hero-ctas {
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+  margin-bottom:22px;
+}
+.hero-ctas .btn { font-size:14px; padding:13px 28px }
+
+.hero-by { font-size:12px; color:var(--t4); margin-bottom:64px }
+.hero-by span { color:var(--ac2) }
+
+/* ─── BROWSER FRAME ─────────────────────────────────
+   Sits BELOW the hero text, still inside .hero
+   Wide enough, not too tall — nothing gets clipped
+───────────────────────────────────────────────────── */
+.browser-wrap {
+  position:relative;
+  z-index:2;
+  width:min(960px,92vw);
+  /* Overlap bottom of hero into proof bar for depth */
+  margin-bottom:-60px;
+  animation:fadeUp 1s var(--ease) .25s both;
+}
+
+.browser-frame {
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--b2);
+  background:var(--bg2);
+  box-shadow:
+    0 0 0 1px var(--b1),
+    0 32px 80px rgba(0,0,0,.7),
+    0 8px 24px rgba(0,0,0,.5);
+}
+
+.browser-bar {
+  height:42px;
+  background:var(--bg3);
+  border-bottom:1px solid var(--b1);
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.browser-dot {
+  width:12px; height:12px;
+  border-radius:50%; flex-shrink:0;
+}
+
+.browser-url {
+  flex:1; height:26px;
+  background:var(--bg4);
+  border-radius:99px;
+  border:1px solid var(--b1);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--fm); font-size:11.5px; color:var(--t4);
+  margin:0 12px;
+}
+
+/* Viewport — short enough that it never gets cut */
+.browser-body {
+  height:400px;
+  background:var(--bg1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:52px;
+  padding:32px 44px;
+}
+
+/* ── Timer replica ── */
+.br-timer {
+  display:flex; flex-direction:column;
+  align-items:center; gap:18px; flex-shrink:0;
+}
+
+.br-mode-pills {
+  display:flex; gap:2px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--b1);
+  border-radius:99px; padding:3px;
+}
+
+.br-pill {
+  padding:5px 13px; border-radius:99px;
+  font-size:11.5px; font-weight:600;
+  color:var(--t4); font-family:var(--fu);
+}
+
+.br-pill.on { background:var(--ac); color:#fff }
+
+.br-ring {
+  position:relative; width:180px; height:180px;
+}
+
+.br-ring svg {
+  width:100%; height:100%;
+  transform:rotate(-90deg);
+}
+
+.br-ring-track {
+  fill:none; stroke:rgba(255,255,255,.05); stroke-width:3.5;
+}
+
+.br-ring-prog {
+  fill:none; stroke:var(--ac); stroke-width:3.5;
+  stroke-linecap:round;
+  stroke-dasharray:518; stroke-dashoffset:130;
+  filter:drop-shadow(0 0 12px rgba(124,92,252,.65));
+}
+
+.br-ring-ctr {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+
+.br-digits {
+  font-family:var(--fm); font-size:40px;
+  font-weight:300; color:var(--t1);
+  letter-spacing:-.04em; line-height:1;
+}
+
+.br-phase {
+  font-size:9px; color:var(--t4);
+  letter-spacing:.16em; text-transform:uppercase;
+  margin-top:5px;
+}
+
+.br-ctrls { display:flex; align-items:center; gap:10px }
+
+.br-ctrl {
+  width:42px; height:42px; border-radius:50%;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--b2);
+  color:var(--t3); font-size:15px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.br-ctrl.play {
+  width:66px; height:66px; font-size:24px;
+  background:linear-gradient(135deg,#5a3ecc,var(--ac));
+  color:#fff; box-shadow:0 4px 22px var(--acg); border:none;
+}
+
+/* ── Task replica ── */
+.br-tasks {
+  display:flex; flex-direction:column;
+  gap:10px; flex:1; max-width:260px;
+}
+
+.br-tasks-label {
+  font-size:10px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--t4); margin-bottom:2px;
+}
+
+.br-task {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 13px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--b1); border-radius:10px;
+}
+
+.br-tck {
+  width:17px; height:17px; border-radius:5px;
+  flex-shrink:0;
+  border:1.5px solid var(--b2);
+  background:transparent;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:#fff;
+}
+
+.br-tck.done { background:var(--ac); border-color:var(--ac) }
+
+.br-tlbl { font-size:12.5px; color:var(--t3) }
+.br-tlbl.done { text-decoration:line-through; color:var(--t4) }
+
+/* Soundscape hint inside browser frame */
+.br-sounds {
+  display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;
+}
+
+.br-sound-chip {
+  font-size:10px; padding:3px 9px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--b1); border-radius:99px;
+  color:var(--t4);
+}
+
+.br-sound-chip.on {
+  background:var(--acd);
+  border-color:rgba(124,92,252,.3);
+  color:var(--ac2);
+}
+
+/* ─────────────────────────────────────────────────────
+   PROOF BAR
+   Has padding-top:80px to clear the overlapping frame
+───────────────────────────────────────────────────── */
+.proof-bar {
+  background:var(--bg2);
+  border-top:1px solid var(--b1);
+  border-bottom:1px solid var(--b1);
+  padding:80px 40px 22px;
+  display:flex; align-items:center; justify-content:center;
+  gap:40px; flex-wrap:wrap;
+  position:relative; z-index:1;
+}
+
+.proof-group { display:flex; align-items:center; gap:10px }
+
+.proof-avatars { display:flex }
+
+.proof-av {
+  width:32px; height:32px; border-radius:50%;
+  border:2px solid var(--bg2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:#fff;
+}
+.proof-av + .proof-av { margin-left:-8px }
+
+.proof-text { font-size:13px; color:var(--t3) }
+.proof-stars { font-size:15px; color:var(--amber); letter-spacing:1px }
+.proof-rating { font-size:15px; font-weight:700; color:var(--t2) }
+.proof-divider { width:1px; height:26px; background:var(--b2) }
+.proof-note { font-size:12px; color:var(--t4) }
+
+/* ─────────────────────────────────────────────────────
+   SECTION SHARED STYLES
+───────────────────────────────────────────────────── */
+.section-header {
+  text-align:center; margin-bottom:56px;
+}
+
+.section-eyebrow {
+  display:block;
+  font-size:10px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ac2); margin-bottom:14px;
+}
+
+.section-title {
+  font-family:var(--fd);
+  font-size:clamp(30px,4vw,48px);
+  font-weight:800; color:var(--t1);
+  letter-spacing:-.025em; margin-bottom:12px;
+}
+
+.section-sub { font-size:16px; color:var(--t3); line-height:1.6 }
+
+/* ─────────────────────────────────────────────────────
+   FEATURES SECTION
+───────────────────────────────────────────────────── */
+#features {
+  padding:110px 40px;
+  background:var(--bg0);
+  position:relative; z-index:1;
+}
+
+/* Subtle top gradient fade from bg2 */
+#features::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:120px;
+  background:linear-gradient(to bottom, var(--bg2), transparent);
+  pointer-events:none;
+}
+
+.feat-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:1080px;
+  margin:0 auto;
+}
+
+.feat-card {
+  background:var(--bg2);
+  border:1px solid var(--b1);
+  border-radius:20px;
+  padding:28px;
+  text-align:left;
+  transition:transform .25s var(--spring), border-color .25s, box-shadow .25s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Subtle inner glow on hover */
+.feat-card::after {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(124,92,252,.08), transparent 60%);
+  opacity:0; transition:opacity .3s;
+}
+
+.feat-card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(124,92,252,.3);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+}
+
+.feat-card:hover::after { opacity:1 }
+
+.feat-top {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  margin-bottom:16px;
+}
+
+.feat-ico {
+  width:46px; height:46px; border-radius:12px;
+  background:var(--acd);
+  display:flex; align-items:center; justify-content:center;
+  font-size:21px;
+}
+
+.feat-free-chip {
+  background:var(--acd); color:var(--ac2);
+  border:1px solid rgba(124,92,252,.28);
+  border-radius:99px; font-size:10px;
+  font-weight:700; padding:3px 10px;
+}
+
+.feat-name {
+  font-family:var(--fd); font-size:16px;
+  font-weight:700; color:var(--t1);
+  margin-bottom:8px;
+}
+
+.feat-desc { font-size:13px; color:var(--t3); line-height:1.65 }
+
+/* ─────────────────────────────────────────────────────
+   HOW IT WORKS
+───────────────────────────────────────────────────── */
+.how {
+  padding:110px 40px;
+  background:var(--bg0);
+  border-top:1px solid var(--b1);
+  position:relative; z-index:1;
+}
+
+.how-steps {
+  display:flex; gap:0;
+  max-width:900px; margin:0 auto;
+  align-items:stretch;
+  flex-wrap:wrap;
+}
+
+.step {
+  flex:1; min-width:240px;
+  background:var(--bg2);
+  border:1px solid var(--b1);
+  border-radius:20px;
+  padding:36px 28px;
+  text-align:center;
+  position:relative;
+  transition:transform .25s var(--spring), border-color .2s;
+}
+
+.step:hover { transform:translateY(-4px); border-color:var(--b2) }
+
+/* Connecting line between steps (hidden on mobile) */
+.step-connector {
+  display:flex; align-items:center;
+  padding:0 16px; flex-shrink:0;
+  color:var(--b2); font-size:22px;
+  margin-top:-20px; /* Align with step centre */
+}
+
+.step-num {
+  width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg,#5a3ecc,var(--ac));
+  font-family:var(--fd); font-size:22px;
+  font-weight:800; color:#fff;
+  margin:0 auto 20px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 18px var(--acg);
+}
+
+.step-icon { font-size:34px; margin-bottom:12px }
+
+.step-title {
+  font-family:var(--fd); font-size:18px;
+  font-weight:700; color:var(--t1); margin-bottom:10px;
+}
+
+.step-text { font-size:13px; color:var(--t3); line-height:1.65 }
+
+/* ─────────────────────────────────────────────────────
+   STATS STRIP — social proof with numbers
+───────────────────────────────────────────────────── */
+.stats-strip {
+  background:linear-gradient(135deg, rgba(92,62,204,.12), rgba(124,92,252,.06));
+  border-top:1px solid rgba(124,92,252,.18);
+  border-bottom:1px solid rgba(124,92,252,.18);
+  padding:52px 40px;
+  display:flex; align-items:center; justify-content:center;
+  gap:0; flex-wrap:wrap;
+  position:relative; z-index:1;
+}
+
+.stat-item {
+  flex:1; min-width:160px; max-width:220px;
+  text-align:center; padding:20px;
+}
+
+.stat-item + .stat-item {
+  border-left:1px solid rgba(124,92,252,.14);
+}
+
+.stat-num {
+  font-family:var(--fd); font-size:clamp(32px,4vw,48px);
+  font-weight:800; color:var(--t1);
+  letter-spacing:-.03em; line-height:1;
+  background:linear-gradient(135deg,var(--ac2),var(--ac));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.stat-label {
+  font-size:12.5px; color:var(--t4);
+  margin-top:6px; line-height:1.4;
+}
+
+/* ─────────────────────────────────────────────────────
+   QUOTE BAND
+───────────────────────────────────────────────────── */
+.quote-band {
+  padding:100px 40px;
+  text-align:center;
+  background:linear-gradient(160deg,#080616,#0d0820,var(--bg2));
+  border-top:1px solid var(--b1);
+  border-bottom:1px solid var(--b1);
+  position:relative; z-index:1;
+  overflow:hidden;
+}
+
+/* Decorative glow behind quote */
+.quote-band::before {
+  content:'';
+  position:absolute; width:600px; height:600px;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  border-radius:50%; filter:blur(100px);
+  background:rgba(124,92,252,.08);
+  pointer-events:none;
+}
+
+.quote-mark {
+  font-family:var(--fd); font-size:80px;
+  color:var(--acd); line-height:1;
+  display:block; margin-bottom:4px;
+  position:relative; z-index:1;
+}
+
+.quote-text {
+  font-family:var(--fd);
+  font-size:clamp(22px,3.2vw,38px);
+  font-style:italic; font-weight:600;
+  color:var(--t2); max-width:680px;
+  margin:0 auto 12px; line-height:1.25;
+  position:relative; z-index:1;
+}
+
+.quote-attr {
+  font-size:13px; color:var(--t4);
+  margin-bottom:40px;
+  position:relative; z-index:1;
+}
+
+/* ─────────────────────────────────────────────────────
+   FINAL CTA
+───────────────────────────────────────────────────── */
+.final-cta {
+  padding:120px 40px;
+  text-align:center;
+  background:var(--bg0);
+  position:relative; z-index:1;
+  overflow:hidden;
+}
+
+/* Large faint orb behind CTA */
+.final-cta::before {
+  content:'';
+  position:absolute; width:800px; height:800px;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  border-radius:50%; filter:blur(140px);
+  background:rgba(92,62,204,.12);
+  pointer-events:none;
+}
+
+.final-title {
+  font-family:var(--fd);
+  font-size:clamp(40px,6vw,72px);
+  font-weight:800; letter-spacing:-.035em;
+  background:linear-gradient(135deg,#fff 0%,var(--ac2) 50%,var(--ac) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; margin-bottom:18px;
+  position:relative; z-index:1; line-height:1;
+}
+
+.final-sub {
+  font-size:17px; color:var(--t3);
+  max-width:480px; margin:0 auto 40px;
+  line-height:1.7;
+  position:relative; z-index:1;
+}
+
+.final-ctas {
+  display:flex; gap:12px;
+  justify-content:center; flex-wrap:wrap;
+  position:relative; z-index:1;
+}
+
+.final-ctas .btn { font-size:14px; padding:13px 28px }
+
+.final-note {
+  font-size:12px; color:var(--t4); margin-top:22px;
+  position:relative; z-index:1;
+}
+
+.final-made {
+  font-size:11px; color:var(--t5); margin-top:8px;
+  position:relative; z-index:1;
+}
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────────────── */
+@media (max-width:1024px) {
+  .feat-grid { grid-template-columns:repeat(2,1fr) }
+}
+
+@media (max-width:768px) {
+  body { padding-top:56px }
+
+  .hero { padding:80px 20px 0 }
+  .hero-h1 { font-size:clamp(44px,12vw,72px) }
+  .hero-ctas { flex-direction:column; width:100%; max-width:300px }
+  .hero-ctas .btn { width:100%; justify-content:center }
+  .hero-by { margin-bottom:48px }
+
+  .browser-wrap { display:none }
+  .browser-wrap + .proof-bar,
+  .proof-bar { padding-top:40px }
+
+  .proof-bar { padding:32px 20px; gap:18px }
+  .proof-divider { display:none }
+
+  #features { padding:72px 20px }
+  .feat-grid { grid-template-columns:1fr }
+
+  .how { padding:72px 20px }
+  .how-steps { flex-direction:column; gap:12px }
+  .step-connector { display:none }
+  .step { min-width:100% }
+
+  .stats-strip { padding:40px 20px }
+  .stat-item + .stat-item { border-left:none; border-top:1px solid rgba(124,92,252,.14) }
+
+  .quote-band { padding:72px 24px }
+
+  .final-cta { padding:80px 20px }
+  .final-ctas { flex-direction:column; max-width:300px; margin:0 auto }
+  .final-ctas .btn { justify-content:center }
+}
+
+/* mobile proof-bar padding fix when no browser frame */
+@media (min-width:769px) {
+  .proof-bar { padding-top:80px }
+}
+@media (max-width:768px) {
+  .proof-bar { padding-top:32px }
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SITE NAV
+═══════════════════════════════════════════════════════ -->
+<nav class="snav">
+  <a href="landing.html" class="snav-logo">
+    <div class="snav-mark">Z</div>
+    <div>
+      <div class="snav-name">ZenFlow</div>
+      <div class="snav-by">by Ishmayi</div>
+    </div>
+  </a>
+
+  <div class="snav-links">
+    <a href="landing.html" class="snav-active">Home</a>
+    <a href="features.html">Features</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="app.html">App</a>
+  </div>
+
+  <div class="snav-right">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+
+  <div class="snav-burger" onclick="toggleMobileNav()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="snav-mobile" id="snav-mobile">
+  <a href="landing.html" class="snav-active">Home</a>
+  <a href="features.html">Features</a>
+  <a href="changelog.html">Changelog</a>
+  <a href="app.html">App</a>
+  <div class="snav-mobile-actions">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO — text block + browser frame stacked
+═══════════════════════════════════════════════════════ -->
+<section class="hero">
+
+  <div class="hero-o1"></div>
+  <div class="hero-o2"></div>
+  <div class="hero-o3"></div>
+
+  <!-- Text content -->
+  <div class="hero-content">
+    <div class="hero-pill">✦ 100% Free · No account needed · Made by Ishmayi</div>
+    <h1 class="hero-h1">Your focus,<br>your flow.</h1>
+    <p class="hero-sub">
+      ZenFlow is a free aesthetic productivity dashboard.
+      Pomodoro timer, 12 layered ambient sounds, task tracking,
+      9 themes, stats, and breathing guide — all in your browser.
+      Zero installs. Zero cost.
+    </p>
+    <div class="hero-ctas">
+      <a href="app.html"   class="btn btn-a">Open App — it's free →</a>
+      <a href="#features"  class="btn btn-g">See all features ↓</a>
+    </div>
+    <div class="hero-by">Built by <span>Ishmayi</span></div>
+  </div>
+
+  <!-- Browser frame — full width, sits below text, not clipped -->
+  <div class="browser-wrap">
+    <div class="browser-frame">
+
+      <!-- Chrome bar -->
+      <div class="browser-bar">
+        <div class="browser-dot" style="background:#ef4444"></div>
+        <div class="browser-dot" style="background:#f59e0b"></div>
+        <div class="browser-dot" style="background:#22c55e"></div>
+        <div class="browser-url">app.zenflow.io</div>
+      </div>
+
+      <!-- Viewport body -->
+      <div class="browser-body">
+
+        <!-- Timer column -->
+        <div class="br-timer">
+          <div class="br-mode-pills">
+            <div class="br-pill on">Pomodoro</div>
+            <div class="br-pill">Countdown</div>
+            <div class="br-pill">Stopwatch</div>
+          </div>
+
+          <div class="br-ring">
+            <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+              <circle class="br-ring-track" cx="90" cy="90" r="82"/>
+              <circle class="br-ring-prog"  cx="90" cy="90" r="82"/>
+            </svg>
+            <div class="br-ring-ctr">
+              <div class="br-digits">25:00</div>
+              <div class="br-phase">FOCUS</div>
+            </div>
+          </div>
+
+          <div class="br-ctrls">
+            <div class="br-ctrl">↺</div>
+            <div class="br-ctrl play">▶</div>
+            <div class="br-ctrl">⏭</div>
+          </div>
+
+          <!-- Soundscape chips -->
+          <div class="br-sounds">
+            <div class="br-sound-chip on">🌧 Rain</div>
+            <div class="br-sound-chip on">☕ Café</div>
+            <div class="br-sound-chip">🔥 Fire</div>
+            <div class="br-sound-chip">🌊 Waves</div>
+          </div>
+        </div>
+
+        <!-- Task column -->
+        <div class="br-tasks">
+          <div class="br-tasks-label">Tasks</div>
+
+          <div class="br-task">
+            <div class="br-tck done">✓</div>
+            <div class="br-tlbl done">Morning planning</div>
+          </div>
+
+          <div class="br-task" style="border-color:rgba(124,92,252,.3);background:var(--acd)">
+            <div class="br-tck"></div>
+            <div class="br-tlbl" style="color:var(--t2);font-weight:500">Deep work session</div>
+          </div>
+
+          <div class="br-task">
+            <div class="br-tck"></div>
+            <div class="br-tlbl">Review project brief</div>
+          </div>
+
+          <div class="br-task">
+            <div class="br-tck"></div>
+            <div class="br-tlbl">Send weekly update</div>
+          </div>
+
+          <!-- Mini stat row -->
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid var(--b1);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-family:var(--fm);font-size:22px;color:var(--ac2);line-height:1">3</div>
+              <div style="font-size:9px;color:var(--t4);letter-spacing:.1em;text-transform:uppercase;margin-top:3px">Sessions</div>
+            </div>
+            <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid var(--b1);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-family:var(--fm);font-size:22px;color:var(--amber);line-height:1">75m</div>
+              <div style="font-size:9px;color:var(--t4);letter-spacing:.1em;text-transform:uppercase;margin-top:3px">Focus</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /browser-body -->
+    </div><!-- /browser-frame -->
+  </div><!-- /browser-wrap -->
+
+</section><!-- /hero -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PROOF BAR — has top padding to absorb browser-frame overlap
+═══════════════════════════════════════════════════════ -->
+<div class="proof-bar">
+  <div class="proof-group">
+    <div class="proof-avatars">
+      <div class="proof-av" style="background:linear-gradient(135deg,#5a3ecc,var(--ac))">A</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#0c4a6e,#06b6d4)">J</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#064e3b,#10b981)">M</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#831843,#ec4899)">S</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#92400e,#f59e0b)">K</div>
+    </div>
+    <div class="proof-text">Loved by 10,000+ focused minds</div>
+  </div>
+
+  <div class="proof-divider"></div>
+
+  <div class="proof-group">
+    <div class="proof-stars">★★★★★</div>
+    <div class="proof-rating">5.0</div>
+  </div>
+
+  <div class="proof-divider"></div>
+
+  <div class="proof-note">No account · No install · No cost</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURES
+═══════════════════════════════════════════════════════ -->
+<section id="features">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ What's inside</span>
+    <div class="section-title">Everything you need to stay in flow</div>
+    <div class="section-sub">Every feature. Completely free. No asterisks.</div>
+  </div>
+
+  <div class="feat-grid">
+
+    <div class="feat-card reveal reveal-d1">
+      <div class="feat-top">
+        <div class="feat-ico">⏱️</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">Smart Pomodoro Timer</div>
+      <div class="feat-desc">Three modes: Pomodoro, Countdown, and Stopwatch. SVG ring progress, auto-phase switching, configurable durations, and a session streak counter.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d2">
+      <div class="feat-top">
+        <div class="feat-ico">🎵</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">12 Layered Soundscapes</div>
+      <div class="feat-desc">Mix rain, fire, café, waves, wind, thunder, forest, white noise, brown noise, fan, birds, and piano simultaneously. All generated in real-time — no files.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d3">
+      <div class="feat-top">
+        <div class="feat-ico">🎧</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">Music Player (3 Services)</div>
+      <div class="feat-desc">Embed YouTube, Spotify, or SoundCloud directly. 8 curated focus playlists included. Paste any URL. Save your favorites to a personal library.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d1">
+      <div class="feat-top">
+        <div class="feat-ico">📋</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">Unlimited Task Tracking</div>
+      <div class="feat-desc">Add tasks with ETA, drag to reorder, filter by status. Your active task stays pinned live under the timer.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d2">
+      <div class="feat-top">
+        <div class="feat-ico">🎨</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">9 Themes &amp; 12 Scenes</div>
+      <div class="feat-desc">Switch between 9 hand-crafted dark color themes, 12 scenic backgrounds, or upload your own image. Adjust overlay darkness and toggle ambient orbs.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d3">
+      <div class="feat-top">
+        <div class="feat-ico">📊</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">Deep Focus Analytics</div>
+      <div class="feat-desc">Productivity line chart, sessions &amp; tasks bar chart, and a 12-week focus heatmap. Track streak, score, time, and daily goal progress.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d1">
+      <div class="feat-top">
+        <div class="feat-ico">🧘</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">Box Breathing Guide</div>
+      <div class="feat-desc">4-phase guided breathing (4-4-4-4 box pattern) with an animated circle. Proven to reduce cortisol and sharpen focus in under 2 minutes.</div>
+    </div>
+
+    <div class="feat-card reveal reveal-d2">
+      <div class="feat-top">
+        <div class="feat-ico">🌐</div>
+        <div class="feat-free-chip">✦ Free</div>
+      </div>
+      <div class="feat-name">3 Focus Modes</div>
+      <div class="feat-desc">Flow for everyday work. Deep Work for distraction-free intensity. Zen for calm creative sessions. Each transforms the entire app atmosphere.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════════════════ -->
+<section class="how">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ How it works</span>
+    <div class="section-title">Start focusing in 10 seconds</div>
+    <div class="section-sub">No signup. No install. Open and go.</div>
+  </div>
+
+  <div class="how-steps">
+
+    <div class="step reveal reveal-d1">
+      <div class="step-num">1</div>
+      <div class="step-icon">🌐</div>
+      <div class="step-title">Open in any browser</div>
+      <div class="step-text">No download, no install, no signup required. Works on Chrome, Firefox, Safari, and Edge. Even works offline once loaded.</div>
+    </div>
+
+    <div class="step-connector">→</div>
+
+    <div class="step reveal reveal-d2">
+      <div class="step-num">2</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-title">Customize your workspace</div>
+      <div class="step-text">Pick a theme, choose a soundscape, set your timer mode, and add your tasks for the day. Your settings are saved automatically.</div>
+    </div>
+
+    <div class="step-connector">→</div>
+
+    <div class="step reveal reveal-d3">
+      <div class="step-num">3</div>
+      <div class="step-icon">🔥</div>
+      <div class="step-title">Focus and build your streak</div>
+      <div class="step-text">Start the timer and go deep. Complete sessions, hit your daily goal, and watch your streak grow in the stats heatmap.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     STATS STRIP
+═══════════════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="stat-item reveal reveal-d1">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Layered ambient<br>soundscapes</div>
+  </div>
+  <div class="stat-item reveal reveal-d2">
+    <div class="stat-num">9</div>
+    <div class="stat-label">Hand-crafted<br>dark themes</div>
+  </div>
+  <div class="stat-item reveal reveal-d3">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Focus modes<br>for every context</div>
+  </div>
+  <div class="stat-item reveal reveal-d4">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Free forever —<br>no credit card</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     QUOTE BAND
+═══════════════════════════════════════════════════════ -->
+<section class="quote-band">
+  <span class="quote-mark reveal">"</span>
+  <div class="quote-text reveal reveal-d1">The secret of getting ahead is getting started.</div>
+  <div class="quote-attr reveal reveal-d2">— Mark Twain</div>
+  <a href="app.html" class="btn btn-a reveal reveal-d3" style="font-size:14px;padding:13px 28px">
+    Start your first focus session →
+  </a>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════════════════════ -->
+<section class="final-cta">
+  <div class="final-title reveal">Ready to find<br>your flow?</div>
+  <div class="final-sub reveal reveal-d1">
+    Join thousands of people using ZenFlow to do their best work.
+    Created by Ishmayi. Free forever.
+  </div>
+  <div class="final-ctas reveal reveal-d2">
+    <a href="app.html"      class="btn btn-a">Open App — it's free →</a>
+    <a href="features.html" class="btn btn-g">See all features →</a>
+  </div>
+  <div class="final-note reveal reveal-d3">
+    No account needed · Works offline · Your data stays local
+  </div>
+  <div class="final-made reveal reveal-d4">Made with ❤️ by Ishmayi</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="sfooter">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <div class="sf-logo-row">
+        <div class="snav-mark">Z</div>
+        <div>
+          <div class="snav-name">ZenFlow</div>
+          <div class="snav-by">by Ishmayi</div>
+        </div>
+      </div>
+      <div class="sf-tag">
+        Free aesthetic productivity dashboard.<br>
+        Made with ❤️ by Ishmayi.
+      </div>
+      <div class="sf-social">
+        <a href="app.html"       class="sf-soc-btn" title="Open App">🚀</a>
+        <a href="features.html"  class="sf-soc-btn" title="Features">✨</a>
+        <a href="changelog.html" class="sf-soc-btn" title="Changelog">📋</a>
+      </div>
+    </div>
+
+    <div class="sf-links">
+      <div class="sf-col">
+        <div class="sf-col-title">Product</div>
+        <a href="app.html">App</a>
+        <a href="features.html">Features</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="features.html#sec-themes">Themes</a>
+      </div>
+      <div class="sf-col">
+        <div class="sf-col-title">Support</div>
+        <a href="features.html#faq">FAQ</a>
+        <a href="app.html">Keyboard Shortcuts</a>
+        <a href="login.html">Login</a>
+        <a href="404.html">404</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sf-bottom">
+    <span>© 2024–2026 Ishmayi. All rights reserved.</span>
+    <span>ZenFlow is free forever · No ads · No tracking</span>
+  </div>
+</footer>
+
+
+<div id="toast-r"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+
+/* ─── MOBILE NAV ─── */
+function toggleMobileNav() {
+  document.getElementById('snav-mobile').classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  var nav    = document.getElementById('snav-mobile');
+  var burger = document.querySelector('.snav-burger');
+  if (nav && nav.classList.contains('open') &&
+      !nav.contains(e.target) && !burger.contains(e.target)) {
+    nav.classList.remove('open');
+  }
+});
+
+/* ─── SCROLL REVEAL ─────────────────────────────────
+   Uses IntersectionObserver to add .visible when
+   an element enters the viewport with ≥10% visibility.
+   Each element starts with opacity:0 + translateY(32px)
+   and transitions to full opacity + position via CSS.
+───────────────────────────────────────────────────── */
+(function() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        /* Unobserve after reveal — one-shot animation */
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.10,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  /* Observe all .reveal elements */
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    observer.observe(el);
+  });
+})();
+
+/* ─── STICKY NAV SHADOW ─────────────────────────────
+   Adds a subtle bottom shadow to the nav once the user
+   scrolls past the hero — clearer separation from content.
+───────────────────────────────────────────────────── */
+(function() {
+  var nav = document.querySelector('.snav');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 80) {
+      nav.style.boxShadow = '0 4px 32px rgba(0,0,0,.35)';
+    } else {
+      nav.style.boxShadow = '';
+    }
+  }, { passive: true });
+})();
+
+/* ─── TOAST ─── */
+function toast(msg, type) {
+  var r = document.getElementById('toast-r');
+  if (!r) return;
+  var t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  r.appendChild(t);
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() { t.classList.add('show'); });
+  });
+  setTimeout(function() {
+    t.classList.remove('show');
+    setTimeout(function() { t.remove(); }, 300);
+  }, 3000);
+}
+
+
+/* ─── NAV SCROLL CLASS ─── */
+(function(){
+  var nav = document.querySelector('.snav');
+  if(!nav) return;
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>404 — ZenFlow</title>
+<meta name="description" content="Page not found — ZenFlow by Ishmayi.">
+<meta name="author" content="Ishmayi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   ZENFLOW — 404.html
+   © 2024–2026 Ishmayi. All rights reserved.
+   No nav. No footer. Full viewport, centered, bg bg0.
+═══════════════════════════════════════════════════════ */
+
+/* Full viewport — no scroll, no overflow */
+html {
+  height:100%;
+}
+
+body {
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg0);
+  text-align:center;
+  padding:24px;
+}
+
+/* ─────────────────────────────────────────────────────
+   BACKGROUND ORB DEFINITIONS
+   Shared .orb and .orb.on styles come from shared.css.
+   These classes define the size, position, colour and
+   animation-delay for each of the 3 page orbs.
+
+   Orb 1 (n-o1): 700×700px, top-left, #5a3ecc purple
+   Orb 2 (n-o2): 500×500px, bottom-right, #3d2a8a dark purple
+                 animation-delay: -11s
+   Orb 3 (n-o3): 260×260px, centre-ish, rgba purple
+                 animation-delay: -6s
+───────────────────────────────────────────────────── */
+.n-o1 {
+  width:700px;
+  height:700px;
+  top:-280px;
+  left:-200px;
+  background:#5a3ecc;
+}
+
+.n-o2 {
+  width:500px;
+  height:500px;
+  bottom:-180px;
+  right:-150px;
+  background:#3d2a8a;
+  animation-delay:-11s;
+}
+
+.n-o3 {
+  width:260px;
+  height:260px;
+  top:30%;
+  left:45%;
+  background:rgba(124,92,252,.4);
+  animation-delay:-6s;
+}
+
+/* ─────────────────────────────────────────────────────
+   CONTENT COLUMN
+   position relative, z-index 1 (sits above #bg orbs)
+   flex column, centred items
+   fadeUp .6s animation on load
+───────────────────────────────────────────────────── */
+.n404-content {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:fadeUp .6s var(--ease) both;
+}
+
+/* ─────────────────────────────────────────────────────
+   "404" GRADIENT TEXT
+   font-family: var(--fd) — Syne
+   font-size: clamp(100px, 22vw, 220px)
+   font-weight: 800
+   letter-spacing: -.05em
+   line-height: 1
+
+   Gradient: linear-gradient(135deg, #5a3ecc, var(--ac), var(--ac2))
+   — purple → brand purple → light purple
+   background-clip + text-fill-color for gradient text
+   background-size: 200% for gradShift animation
+   Animation: gradShift 5s ease infinite (from shared.css)
+   user-select: none (non-selectable decorative text)
+───────────────────────────────────────────────────── */
+.n404-num {
+  font-family:var(--fd);
+  font-size:clamp(100px,22vw,220px);
+  font-weight:800;
+  letter-spacing:-.05em;
+  line-height:1;
+  background:linear-gradient(135deg,#5a3ecc,var(--ac),var(--ac2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200%;
+  animation:gradShift 5s ease infinite;
+  user-select:none;
+}
+
+/* ─────────────────────────────────────────────────────
+   TITLE — "Lost in the flow."
+   font-family: var(--fd) — Syne
+   font-size: 22px, font-weight: 700
+   color: var(--t2)
+   margin-top: 4px (tight under the 404 number)
+───────────────────────────────────────────────────── */
+.n404-title {
+  font-family:var(--fd);
+  font-size:22px;
+  font-weight:700;
+  color:var(--t2);
+  margin-top:4px;
+}
+
+/* ─────────────────────────────────────────────────────
+   SUBTITLE — "This page doesn't exist…"
+   font-size: 14px, color: var(--t3)
+   margin: 10px 0 28px (10px top, 28px bottom gap to buttons)
+   max-width: 360px, line-height: 1.5
+───────────────────────────────────────────────────── */
+.n404-sub {
+  font-size:14px;
+  color:var(--t3);
+  margin:10px 0 28px;
+  max-width:360px;
+  line-height:1.5;
+}
+
+/* ─────────────────────────────────────────────────────
+   BUTTON ROW
+   display: flex, gap: 10px
+   flex-wrap: wrap (so buttons stack gracefully)
+   justify-content: center
+   font-size and padding overridden on the .btn children
+───────────────────────────────────────────────────── */
+.n404-btns {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* Button size overrides — 13.5px, 10px 22px padding */
+.n404-btns .btn {
+  font-size:13.5px;
+  padding:10px 22px;
+}
+
+/* ─────────────────────────────────────────────────────
+   "MADE BY ISHMAYI" FINE PRINT
+   font-size: 11px, color: var(--t5) — near invisible
+   margin-top: 24px (well below buttons)
+───────────────────────────────────────────────────── */
+.n404-made {
+  font-size:11px;
+  color:var(--t5);
+  margin-top:24px;
+}
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE — max-width: 480px
+   Stack buttons vertically on small phones.
+   Each button gets a fixed width and centred text.
+───────────────────────────────────────────────────── */
+@media (max-width:480px) {
+  .n404-btns {
+    flex-direction:column;
+  }
+  .n404-btns .btn {
+    width:220px;
+    justify-content:center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     BACKGROUND LAYER
+     Same #bg structure as the app.
+     Three .orb.on divs — orbDrift animation from shared.css.
+     Orbs are position:absolute inside #bg (position:fixed, inset:0).
+═══════════════════════════════════════════════════════ -->
+<div id="bg">
+
+  <!-- Orb 1 — large, top-left, #5a3ecc primary purple -->
+  <div class="orb on n-o1"></div>
+
+  <!-- Orb 2 — medium, bottom-right, #3d2a8a dark purple, -11s delay -->
+  <div class="orb on n-o2"></div>
+
+  <!-- Orb 3 — small, centre, rgba(124,92,252,.4) semi-transparent, -6s delay -->
+  <div class="orb on n-o3"></div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE CONTENT
+     Centred column: gradient "404", title, subtitle, 2 buttons, fine print.
+═══════════════════════════════════════════════════════ -->
+<div class="n404-content">
+
+  <!-- Gradient animated "404" number -->
+  <div class="n404-num">404</div>
+
+  <!-- Title — exact copy from spec -->
+  <div class="n404-title">Lost in the flow.</div>
+
+  <!-- Subtitle — exact copy from spec -->
+  <div class="n404-sub">
+    This page doesn't exist — but your focus session does.
+  </div>
+
+  <!-- Buttons — Back to Home (btn-a) + Open App (btn-g) -->
+  <div class="n404-btns">
+    <a href="landing.html" class="btn btn-a">← Back to Home</a>
+    <a href="app.html"     class="btn btn-g">Open App</a>
+  </div>
+
+  <!-- Fine print — var(--t5), near invisible -->
+  <div class="n404-made">Made by Ishmayi</div>
+
+</div>
+
+
+</body>
+</html>
+/* ─── NAV SCROLL CLASS ─── */
+(function(){
+  var nav = document.querySelector('.snav');
+  if(!nav) return;
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+

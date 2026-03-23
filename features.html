@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Features — ZenFlow | Everything Free Forever</title>
+<meta name="description" content="Every ZenFlow feature listed. Pomodoro, sounds, music, tasks, themes, analytics, breathing — all free forever. No paid plans. Built by Ishmayi.">
+<meta name="author" content="Ishmayi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   ZENFLOW — features.html
+   © 2024–2026 Ishmayi. All rights reserved.
+═══════════════════════════════════════════════════════ */
+
+body { padding-top:64px; overflow-x:hidden }
+
+/* ─── HERO ─── */
+.feat-hero {
+  padding:90px 40px 60px;
+  text-align:center;
+  background:var(--bg0);
+  position:relative;
+  overflow:hidden;
+}
+
+.feat-hero-orb1 {
+  position:absolute;
+  width:500px; height:500px;
+  top:-200px; right:-100px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.18;
+  background:#22c55e;
+  pointer-events:none;
+  animation:orbDrift 22s ease-in-out infinite;
+}
+
+.feat-hero-orb2 {
+  position:absolute;
+  width:400px; height:400px;
+  bottom:-100px; left:-80px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.15;
+  background:#5a3ecc;
+  pointer-events:none;
+  animation:orbDrift 28s ease-in-out infinite;
+  animation-delay:-9s;
+}
+
+.feat-hero-content {
+  position:relative;
+  z-index:1;
+  animation:fadeUp .7s var(--ease) both;
+}
+
+.green-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid rgba(34,197,94,.3);
+  border-radius:99px;
+  background:rgba(34,197,94,.08);
+  color:var(--green);
+  font-size:11.5px;
+  font-weight:600;
+  padding:5px 16px;
+  margin-bottom:24px;
+}
+
+.feat-hero-title {
+  font-family:var(--fd);
+  font-size:clamp(46px,7.5vw,84px);
+  font-weight:800;
+  color:var(--t1);
+  letter-spacing:-.03em;
+  margin-bottom:14px;
+  line-height:.95;
+}
+
+.feat-hero-sub {
+  font-size:16px;
+  color:var(--t3);
+  max-width:560px;
+  margin:0 auto 32px;
+  line-height:1.7;
+}
+
+/* ─── WHAT'S INCLUDED ─── */
+.included-wrap {
+  max-width:960px;
+  margin:60px auto 0;
+  padding:0 40px;
+}
+
+.included-head {
+  margin-bottom:28px;
+}
+
+.included-h {
+  font-family:var(--fd);
+  font-size:28px;
+  font-weight:800;
+  color:var(--t1);
+  margin-bottom:6px;
+}
+
+.included-sub {
+  font-size:14px;
+  color:var(--t3);
+}
+
+.ff-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.ff-row {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--bg2);
+  border:1px solid var(--b1);
+  border-radius:14px;
+  padding:20px;
+  transition:all .18s var(--spring);
+}
+
+.ff-row:hover {
+  border-color:var(--b2);
+  transform:translateY(-2px);
+}
+
+.ff-ico {
+  width:40px; height:40px;
+  border-radius:10px;
+  flex-shrink:0;
+  background:var(--acd);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+
+.ff-right {
+  flex:1;
+  min-width:0;
+}
+
+.ff-name {
+  font-family:var(--fd);
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--t1);
+}
+
+.ff-desc {
+  font-size:12.5px;
+  color:var(--t3);
+  line-height:1.55;
+  margin-top:3px;
+}
+
+.ff-tags {
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:7px;
+}
+
+.ff-tag {
+  background:var(--bg3);
+  border:1px solid var(--b1);
+  border-radius:99px;
+  font-size:10px;
+  color:var(--t4);
+  padding:2px 8px;
+}
+
+/* ─── COMPARISON CALLOUT ─── */
+.compare-wrap {
+  max-width:960px;
+  margin:0 auto;
+  padding:0 40px;
+}
+
+.compare-box {
+  background:var(--acd);
+  border:1px solid rgba(124,92,252,.28);
+  border-radius:18px;
+  padding:32px;
+  text-align:center;
+  max-width:680px;
+  margin:52px auto;
+}
+
+.compare-emoji {
+  font-size:48px;
+  display:block;
+  margin-bottom:14px;
+  line-height:1;
+}
+
+.compare-title {
+  font-family:var(--fd);
+  font-size:22px;
+  font-weight:800;
+  color:var(--t1);
+  margin-bottom:12px;
+}
+
+.compare-text {
+  font-size:14px;
+  color:var(--t3);
+  line-height:1.7;
+  max-width:560px;
+  margin:0 auto 20px;
+}
+
+.compare-note {
+  font-size:11px;
+  color:var(--t4);
+  margin-top:10px;
+}
+
+/* ─── FAQ ─── */
+#faq {
+  max-width:620px;
+  margin:60px auto;
+  padding:0 40px 80px;
+}
+
+.faq-head {
+  font-family:var(--fd);
+  font-size:24px;
+  font-weight:800;
+  color:var(--t1);
+  margin-bottom:20px;
+}
+
+.faq {
+  border-bottom:1px solid var(--b1);
+}
+
+.faq-q {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 0;
+  cursor:pointer;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--t2);
+  transition:color .12s;
+  user-select:none;
+}
+
+.faq-q:hover { color:var(--t1) }
+
+.faq-arr {
+  font-size:12px;
+  color:var(--t4);
+  transition:transform .2s var(--ease);
+  flex-shrink:0;
+  margin-left:12px;
+}
+
+.faq-a {
+  overflow:hidden;
+  max-height:0;
+  padding:0;
+  font-size:13px;
+  color:var(--t3);
+  line-height:1.65;
+  transition:max-height .3s var(--ease), padding .3s var(--ease);
+}
+
+.faq.open .faq-arr { transform:rotate(180deg) }
+.faq.open .faq-a   { max-height:220px; padding-bottom:16px }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  body { padding-top:56px }
+  .feat-hero { padding:60px 20px 40px }
+  .included-wrap { padding:0 20px; margin-top:40px }
+  .ff-grid { grid-template-columns:1fr }
+  .compare-wrap { padding:0 20px }
+  .compare-box { margin:40px auto }
+  #faq { padding:0 20px 60px; margin-top:40px }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SITE NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<nav class="snav">
+  <a href="landing.html" class="snav-logo">
+    <div class="snav-mark">Z</div>
+    <div>
+      <div class="snav-name">ZenFlow</div>
+      <div class="snav-by">by Ishmayi</div>
+    </div>
+  </a>
+
+  <div class="snav-links">
+    <a href="landing.html">Home</a>
+    <a href="features.html" class="snav-active">Features</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="app.html">App</a>
+  </div>
+
+  <div class="snav-right">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+
+  <div class="snav-burger" onclick="toggleMobileNav()" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- Mobile nav dropdown -->
+<div class="snav-mobile" id="snav-mobile">
+  <a href="landing.html">Home</a>
+  <a href="features.html" class="snav-active">Features</a>
+  <a href="changelog.html">Changelog</a>
+  <a href="app.html">App</a>
+  <div class="snav-mobile-actions">
+    <a href="login.html" class="btn btn-g">Log in</a>
+    <a href="app.html" class="btn btn-a">Open App →</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════ -->
+<section class="feat-hero">
+  <div class="feat-hero-orb1"></div>
+  <div class="feat-hero-orb2"></div>
+
+  <div class="feat-hero-content">
+
+    <div class="green-pill">✦ No paid plans. No locked features. Built by Ishmayi.</div>
+
+    <div class="feat-hero-title">Everything.<br>Free. Forever.</div>
+
+    <div class="feat-hero-sub">
+      We believe focus tools should be accessible to everyone.
+      ZenFlow gives you every single feature — no credit card,
+      no account required, no limits. Full stop.
+    </div>
+
+    <a href="app.html" class="btn btn-a" style="font-size:14px;padding:12px 26px">
+      Open App — try every feature now →
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     WHAT'S INCLUDED — 14 ROWS
+═══════════════════════════════════════════════════════ -->
+<div class="included-wrap">
+
+  <div class="included-head">
+    <div class="included-h">What's included</div>
+    <div class="included-sub">Every feature. No tiers. No asterisks.</div>
+  </div>
+
+  <div class="ff-grid">
+
+    <!-- Row 1: Pomodoro Timer -->
+    <div class="ff-row">
+      <div class="ff-ico">⏱️</div>
+      <div class="ff-right">
+        <div class="ff-name">Pomodoro Timer</div>
+        <div class="ff-desc">25/5/15 minute cycles, SVG ring progress, auto-phase switching, session counter, click ring to play/pause.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Timer</span>
+          <span class="ff-tag">Focus</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Countdown Mode -->
+    <div class="ff-row">
+      <div class="ff-ico">⏲️</div>
+      <div class="ff-right">
+        <div class="ff-name">Countdown Mode</div>
+        <div class="ff-desc">Set custom hours, minutes, seconds for any sprint length.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Timer</span>
+          <span class="ff-tag">Custom</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Stopwatch Mode -->
+    <div class="ff-row">
+      <div class="ff-ico">🕐</div>
+      <div class="ff-right">
+        <div class="ff-name">Stopwatch Mode</div>
+        <div class="ff-desc">Open-ended sessions. No pressure — just track your time.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Timer</span>
+          <span class="ff-tag">Open-ended</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4: 12 Ambient Soundscapes -->
+    <div class="ff-row">
+      <div class="ff-ico">🌊</div>
+      <div class="ff-right">
+        <div class="ff-name">12 Ambient Soundscapes</div>
+        <div class="ff-desc">Rain, fire, café, waves, wind, thunder, forest, white noise, brown noise, fan, birds, piano — procedurally generated, no downloads, works fully offline.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Sound</span>
+          <span class="ff-tag">Layering</span>
+          <span class="ff-tag">Offline</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 5: YouTube Embed -->
+    <div class="ff-row">
+      <div class="ff-ico">🎬</div>
+      <div class="ff-right">
+        <div class="ff-name">YouTube Embed</div>
+        <div class="ff-desc">Paste any YouTube video or playlist URL directly.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Music</span>
+          <span class="ff-tag">YouTube</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 6: Spotify Embed -->
+    <div class="ff-row">
+      <div class="ff-ico">🎧</div>
+      <div class="ff-right">
+        <div class="ff-name">Spotify Embed</div>
+        <div class="ff-desc">Paste any Spotify URL. Free = 30s previews. Spotify Premium = full playback automatically.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Music</span>
+          <span class="ff-tag">Spotify</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 7: SoundCloud Embed -->
+    <div class="ff-row">
+      <div class="ff-ico">🎵</div>
+      <div class="ff-right">
+        <div class="ff-name">SoundCloud Embed</div>
+        <div class="ff-desc">Paste any SoundCloud track or playlist to embed it.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Music</span>
+          <span class="ff-tag">SoundCloud</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 8: Unlimited Tasks + ETA -->
+    <div class="ff-row">
+      <div class="ff-ico">📋</div>
+      <div class="ff-right">
+        <div class="ff-name">Unlimited Tasks + ETA</div>
+        <div class="ff-desc">Add tasks with time estimates, drag-reorder, filter by All/Active/Done. Top task shown live under timer.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Tasks</span>
+          <span class="ff-tag">Drag &amp; drop</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 9: 9 Color Themes — id="sec-themes" for footer anchor -->
+    <div class="ff-row" id="sec-themes">
+      <div class="ff-ico">🎨</div>
+      <div class="ff-right">
+        <div class="ff-name">9 Color Themes</div>
+        <div class="ff-desc">Dark Void, Aurora, Forest, Rose Dusk, Ember, Slate, Sand Dunes, Deep Ocean, Galaxy.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Themes</span>
+          <span class="ff-tag">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 10: 12 Scenic Backgrounds + Custom Upload -->
+    <div class="ff-row">
+      <div class="ff-ico">🖼️</div>
+      <div class="ff-right">
+        <div class="ff-name">12 Scenic Backgrounds + Custom Upload</div>
+        <div class="ff-desc">Mountains, Forest, Ocean, City Night, Cosmos, Sakura, Desert, Snow, Aurora, Jungle, Lake, Lo-Fi Room. Or upload your own image — stored locally.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Backgrounds</span>
+          <span class="ff-tag">Custom</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 11: 3-Chart Analytics Dashboard -->
+    <div class="ff-row">
+      <div class="ff-ico">📊</div>
+      <div class="ff-right">
+        <div class="ff-name">3-Chart Analytics Dashboard</div>
+        <div class="ff-desc">Line chart (productivity over 7 days), bar chart (sessions &amp; tasks), and a 12-week focus heatmap. Track score, streak, goal %, and best streak.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Stats</span>
+          <span class="ff-tag">Charts</span>
+          <span class="ff-tag">Heatmap</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 12: Box Breathing Guide -->
+    <div class="ff-row">
+      <div class="ff-ico">🧘</div>
+      <div class="ff-right">
+        <div class="ff-name">Box Breathing Guide</div>
+        <div class="ff-desc">4-4-4-4 guided breathing, animated expansion circle, per-phase countdown. Used by Navy SEALs.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Wellness</span>
+          <span class="ff-tag">2 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 13: 3 Focus Modes -->
+    <div class="ff-row">
+      <div class="ff-ico">🌐</div>
+      <div class="ff-right">
+        <div class="ff-name">3 Focus Modes (Home)</div>
+        <div class="ff-desc">Flow, Deep Work, Zen — each changes the entire app atmosphere for different work contexts.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">UX</span>
+          <span class="ff-tag">Modes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 14: Data Export -->
+    <div class="ff-row">
+      <div class="ff-ico">💾</div>
+      <div class="ff-right">
+        <div class="ff-name">Data Export</div>
+        <div class="ff-desc">Export all tasks, stats, notes, and saved playlists as a single JSON file. Your data, always yours.</div>
+        <div class="ff-tags">
+          <span class="ff-tag">Privacy</span>
+          <span class="ff-tag">Export</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ff-grid -->
+</div><!-- /included-wrap -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     COMPARISON CALLOUT
+═══════════════════════════════════════════════════════ -->
+<div class="compare-wrap">
+  <div class="compare-box">
+
+    <span class="compare-emoji">🆓</span>
+
+    <div class="compare-title">Other apps charge $8–15/month for this.</div>
+
+    <div class="compare-text">
+      ZenFlow gives you everything — 12 sounds, 9 themes,
+      12 backgrounds, 3 music services, full analytics,
+      breathing guide, and data export — completely free.
+      No upgrade button. No 'Pro' tier. Just the full app.
+    </div>
+
+    <a href="app.html" class="btn btn-a" style="font-size:14px;padding:11px 24px">
+      Open the full app →
+    </a>
+
+    <div class="compare-note">Built by Ishmayi · Free forever</div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FAQ ACCORDION — 6 ITEMS
+═══════════════════════════════════════════════════════ -->
+<div id="faq">
+
+  <div class="faq-head">Questions</div>
+
+  <!-- FAQ 1 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      Is ZenFlow really free forever?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      Yes. ZenFlow has no paid plans and no premium tier.
+      Every feature you see is free to use — right now,
+      without an account, without a credit card. The banner
+      at the top of the app says it plainly: 100% free,
+      every feature unlocked.
+    </div>
+  </div>
+
+  <!-- FAQ 2 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      Do I need to create an account?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      No account is required to use any feature of ZenFlow.
+      Open the app and start focusing immediately. Login is
+      only for cross-device sync, which is coming soon.
+      All your data lives in your browser via localStorage.
+    </div>
+  </div>
+
+  <!-- FAQ 3 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      Does ZenFlow work offline?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      Mostly yes. The timer, soundscapes, tasks, notes,
+      stats, breathing guide, and themes all work offline.
+      YouTube/Spotify/SoundCloud embeds require internet.
+      The weather widget on the home screen also needs it.
+    </div>
+  </div>
+
+  <!-- FAQ 4 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      How is my data stored?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      Everything is saved to your browser's localStorage
+      under the key 'zf_v6'. Nothing is sent to any server.
+      Export your data as JSON from the Account view anytime.
+    </div>
+  </div>
+
+  <!-- FAQ 5 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      What are the 3 home modes?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      Flow is standard — all panels accessible, gentle orbs.
+      Deep Work is distraction-free — hides non-essential UI,
+      timer takes over the screen. Zen is calm and minimal —
+      soft orbs, ambient sound auto-starts, for creative work.
+    </div>
+  </div>
+
+  <!-- FAQ 6 -->
+  <div class="faq">
+    <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+      Who built ZenFlow?
+      <span class="faq-arr">▾</span>
+    </div>
+    <div class="faq-a">
+      ZenFlow was built by Ishmayi — an independent developer.
+      It is not affiliated with Flocus or Gridfiti.
+      Built entirely with vanilla HTML, CSS, and JavaScript.
+      Free forever.
+    </div>
+  </div>
+
+</div><!-- /faq -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SITE FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="sfooter">
+  <div class="sf-top">
+
+    <!-- Brand column -->
+    <div class="sf-brand">
+      <div class="sf-logo-row">
+        <div class="snav-mark">Z</div>
+        <div>
+          <div class="snav-name">ZenFlow</div>
+          <div class="snav-by">by Ishmayi</div>
+        </div>
+      </div>
+      <div class="sf-tag">
+        Free aesthetic productivity dashboard.<br>
+        Made with ❤️ by Ishmayi.
+      </div>
+      <div class="sf-social">
+        <a href="app.html"       class="sf-soc-btn" title="Open App">🚀</a>
+        <a href="features.html"  class="sf-soc-btn" title="Features">✨</a>
+        <a href="changelog.html" class="sf-soc-btn" title="Changelog">📋</a>
+      </div>
+    </div>
+
+    <!-- Link columns -->
+    <div class="sf-links">
+
+      <!-- Product column -->
+      <div class="sf-col">
+        <div class="sf-col-title">Product</div>
+        <a href="app.html">App</a>
+        <a href="features.html">Features</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="features.html#sec-themes">Themes</a>
+      </div>
+
+      <!-- Support column -->
+      <div class="sf-col">
+        <div class="sf-col-title">Support</div>
+        <a href="#faq">FAQ</a>
+        <a href="app.html">Keyboard Shortcuts</a>
+        <a href="login.html">Login</a>
+        <a href="404.html">404</a>
+      </div>
+
+    </div>
+  </div><!-- /sf-top -->
+
+  <div class="sf-bottom">
+    <span>© 2024–2026 Ishmayi. All rights reserved.</span>
+    <span>ZenFlow is free forever · No ads · No tracking</span>
+  </div>
+</footer>
+
+
+<!-- Toast root -->
+<div id="toast-r"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+
+/* ─── MOBILE NAV TOGGLE ─── */
+function toggleMobileNav() {
+  document.getElementById('snav-mobile').classList.toggle('open');
+}
+
+/* Close mobile nav on outside click */
+document.addEventListener('click', function(e) {
+  var nav    = document.getElementById('snav-mobile');
+  var burger = document.querySelector('.snav-burger');
+  if (
+    nav &&
+    nav.classList.contains('open') &&
+    !nav.contains(e.target) &&
+    !burger.contains(e.target)
+  ) {
+    nav.classList.remove('open');
+  }
+});
+
+/* ─── FAQ ACCORDION ─── */
+function toggleFaq(el) {
+  /* Close any other open item */
+  document.querySelectorAll('.faq.open').forEach(function(f) {
+    if (f !== el) f.classList.remove('open');
+  });
+  el.classList.toggle('open');
+}
+
+/* ─── TOAST ─── */
+function toast(msg, type) {
+  var r = document.getElementById('toast-r');
+  if (!r) return;
+  var t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  r.appendChild(t);
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      t.classList.add('show');
+    });
+  });
+  setTimeout(function() {
+    t.classList.remove('show');
+    setTimeout(function() { t.remove(); }, 300);
+  }, 3000);
+}
+
+
+/* ─── NAV SCROLL CLASS ─── */
+(function(){
+  var nav = document.querySelector('.snav');
+  if(!nav) return;
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+</script>
+
+</body>
+</html>
